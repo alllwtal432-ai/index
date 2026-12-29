@@ -514,7 +514,7 @@ async function calcOne(symbol,fundingHours){
 
 async function searchTarget2H(){
   const symbol=getSym(),coin=symbol.replace(/USDT$/,"");
-  showResult("🔵  بآخر 2H","... انتظر 🔍");
+  showResult("🔵   2H","... انتظر 🔍");
   setStatus("آخر 2H 🔵");
   try{
     const [klines,premium]=await Promise.all([
@@ -606,10 +606,10 @@ async function checkDormant(symbol,price){
   if(rise<1.5||rise>30)return null;
   const green=l.filter(r=>+r[4]>=+r[1]).length;if(green<6)return null;
   return{sym:symbol,range,rise,green,price:end,low:lo,target:end*1.10,
-    tag:price<0.01?"اقل من 0.01 💎":"اقل من 0.1 🐶",priceNum:price};
+    tag:price<0.01?"💎":"ا🐶",priceNum:price};
 }
 async function searchDormant(){
-  showResult("😴 خاملة اقل من 0.1 - 0.01 💎","جاري فحص الرخيصة... 😴");
+  showResult("😴  💎","... 😴");
   try{
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const el=tickers.filter(t=>t.symbol.endsWith("USDT")&&+t.quoteVolume>800000);
@@ -628,7 +628,7 @@ async function searchDormant(){
       const d=D.createElement("div");d.className="dbox";
       d.innerHTML="<b>🟢 "+r.sym.replace(/USDT$/,"")+" - "+r.tag+"</b> - صاعدة +"+r.rise.toFixed(2)+
         "%<br>تذبذب 36 ساعة: "+r.range.toFixed(2)+"% | شموع خضراء: "+r.green+
-        "/12<br>السعر: <b>"+r.price.toFixed(6)+"</b> | قاع الخمول: "+r.low.toFixed(6)+
+        "/12<br>السعر: <b>"+r.price.toFixed(6)+"</b> | قاع : "+r.low.toFixed(6)+
         "<br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toFixed(6)+"</b>";
       d.onclick=()=>pickCoin(r.sym);
       $("resultList").appendChild(d);
@@ -687,16 +687,16 @@ async function searchCheapWasExpensive(){
     for(let i=0;i<cheap.length;i+=8){
       const batch=await Promise.all(cheap.slice(i,i+8).map(t=>checkWasExpensive(t,10)));
       batch.forEach(r=>{if(r)found.push(r);});
-      showResult("💎 كانت فوق 10$ والآن 5$ وأقل",
+      showResult("💎",
         "جاري الفحص... "+Math.min(i+8,cheap.length)+" / "+cheap.length+" - وجدت "+found.length);
     }
     found.sort((a,b)=>b.drop-a.drop);
-    if(!found.length){showResult("💎 كانت فوق 10$ والآن 5$ وأقل","ما لقيت عملات مطابقة");return;}
+    if(!found.length){showResult("💎","ما لقيت عملات مطابقة");return;}
     $("resultList").innerHTML="";
     found.forEach(r=>$("resultList").appendChild(cheapBox(r,10)));
-    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة كانت فوق 10$ والآن 5$ وأقل";
-    setStatus("تم فحص الرخيصة اللي كانت غالية ✅");
-  }catch(e){showResult("💎 كانت فوق 10$ والآن 5$ وأقل","خطأ - افتح من Chrome وشغل VPN");}
+    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة ك";
+    setStatus("تم فحص✅");
+  }catch(e){showResult("💎 ","خطأ - افتح من Chrome وشغل VPN");}
 }
 
 /* ===== وصلت فوق 8$ مرة بس + الميمية + تنبيه الضعف في الزر ===== */
@@ -732,7 +732,7 @@ setInterval(()=>{if($("main").style.display==="block")checkDoubledAbove8();},600
 
 async function searchAbove8Once(){
   showResult("💎 💎 ","جاري فحص تاريخ العملات... انتظر 💎");
-  setStatus("جاري فحص وصلت فوق 8$ مرة بس 💎");
+  setStatus("جاري فحص  💎💎");
   try{
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const cheap=tickers.filter(t=>t.symbol.endsWith("USDT")&&+t.lastPrice>0&&+t.lastPrice<=5&&+t.quoteVolume>300000)
@@ -749,8 +749,8 @@ async function searchAbove8Once(){
     saveAbove8Base(found);
     $("resultList").innerHTML="";
     found.forEach(r=>$("resultList").appendChild(cheapBox(r,8)));
-    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة وصلت فوق 8$ مرة بس";
-    setStatus("تم فحص وصلت فوق 8$ مرة بس ✅");
+    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة بس";
+    setStatus("تم فحص ✅");
     checkDoubledAbove8();
   }catch(e){showResult("💎 💎 ","خطأ - افتح من Chrome وشغل VPN");}
 }
