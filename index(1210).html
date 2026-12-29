@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWD_DARK-TRADER</title>
+  <style>
+    body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:20px}
+    .box{background:#111;border:1px solid #333;border-radius:15px;padding:20px;max-width:480px;margin:auto}
+    input{width:90%;padding:12px;margin:10px 0;border-radius:10px;border:none;background:#222;color:#fff;text-align:center;font-size:16px;box-sizing:border-box}
+    button{width:95%;padding:12px;background:#f0b90b;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+    .result{background:#1a1a1a;border-radius:10px;padding:20px;margin-top:15px}
+    .big{font-size:24px;font-weight:bold;color:#f0b90b}
+    .up{color:#00ff88;font-size:22px;font-weight:bold}
+    .down{color:#ff3b3b;font-size:22px;font-weight:bold}
+    a{color:#f0b90b;font-weight:bold;text-decoration:none;font-size:18px}
+    .wrong{color:#ff3b3b;font-weight:bold;margin-top:15px;display:none}
+    .funding-box{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px;margin-top:15px;font-size:14px}
+    .funding-box b{color:#f0b90b}
+    .entry{font-size:16px;color:#fff;margin:8px 0}
+    .entry b{color:#f0b90b}
+    .funding-rate{font-size:14px;color:#aaa;margin:6px 0}
+    .funding-rate b{color:#fff}
+    .volume{font-size:13px;color:#aaa;margin:6px 0;line-height:1.7}
+    .volume b{color:#fff}
+    .bs-box{background:#0a0a0a;border:1px solid #333;border-radius:10px;padding:12px;margin-top:12px;text-align:left}
+    .bs-bar{height:12px;border-radius:10px;overflow:hidden;display:flex;margin:8px 0;background:#ff3b3b}
+    .bs-buy{background:#00ff88}
+    .bs-sell{background:#ff3b3b}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:15px}
+    .coin-btn{width:30%;padding:10px 0;background:#222;color:#fff;border:1px solid #333;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer}
+    .coin-btn:active{background:#f0b90b;color:#000}
+    .all-btn{width:95%;padding:12px;background:#222;color:#f0b90b;border:1px solid #f0b90b;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px}
+    .scan-btn{width:31%;padding:12px 2px;background:#00ff88;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-top:10px;color:#000}
+    .top-btn{width:95%;padding:12px;background:#ff00ff;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px;color:#fff}
+    .show-btn{width:95%;padding:12px;background:#00ff88;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px;color:#000}
+    .tab-btn{width:48%;padding:12px;background:#222;color:#fff;border:1px solid #333;border-radius:10px;font-weight:bold;cursor:pointer}
+    .tab-btn.active{background:#f0b90b;color:#000}
+    .tabs{display:flex;gap:8px;justify-content:center;margin:10px 0}
+    canvas{width:100%;background:#000;border-radius:10px;margin-top:15px}
+    .strong-card{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px;margin-top:10px;text-align:left}
+    .strong-card b{color:#f0b90b}
+    .scan-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>JWD_DARK-TRADER</h2>
+
+    <div id="login">
+      <input type="password" id="pass" placeholder="Password" autocomplete="current-password">
+      <button type="button" onclick="login()">LOGIN</button>
+      <div id="wrong" class="wrong">
+        Wrong Password<br><br>Contact For Password:<br><br>
+        <a href="https://t.me/GA73D">@GA73D</a>
+      </div>
+    </div>
+
+    <div id="main" style="display:none">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab4" onclick="setMode(4)">4H</button>
+        <button type="button" class="tab-btn" id="tab8" onclick="setMode(8)">8H</button>
+      </div>
+
+      <input type="text" id="coin" placeholder="Enter Coin Example: GTC" autocomplete="off">
+      <button type="button" onclick="getCoin()">CALCULATE</button>
+
+      <div style="margin-top:15px;font-weight:bold">🔥 فحص العملات القوية:</div>
+      <div class="scan-row">
+        <button type="button" class="scan-btn" onclick="scanStrong(5)">+5% / -5%</button>
+        <button type="button" class="scan-btn" onclick="scanStrong(10)">+10% / -10%</button>
+        <button type="button" class="scan-btn" onclick="scanTop10()">🔥 TOP 10</button>
+      </div>
+
+      <button type="button" class="top-btn" id="top10Btn" onclick="scanTop10()">🔥 بحث تلقائي - اقوى 10 شراء / بيع 48H</button>
+      <label style="display:block;margin-top:10px;font-size:13px;color:#aaa">
+        <input type="checkbox" id="autoCheck" onchange="toggleAuto()">
+        فحص تلقائي كل وقت تمويل (لازم الصفحة تكون مفتوحة)
+      </label>
+
+      <div id="top10Show" style="display:none">
+        <button type="button" class="show-btn" onclick="showTop10()">👀 اظهار الـ TOP 10</button>
+      </div>
+
+      <div id="scanRes"></div>
+      <div id="res" class="result" style="display:none"></div>
+      <canvas id="chart" width="440" height="280" style="display:none"></canvas>
+      <div class="btns" id="topBtns"></div>
+
+      <button type="button" class="all-btn" id="allBtn" onclick="loadAll()">كل العملات - اضغط للعرض</button>
+      <div class="btns" id="allBtns"></div>
+      <div class="funding-box" id="fundingBox">Loading Funding Time...</div>
+    </div>
+
+    <div id="expired" style="display:none;color:red;font-weight:bold;margin-top:20px">
+      EXPIRED<br><br>Contact For Update:<br><br>
+      <a href="https://t.me/GA73D">@GA73D</a>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const PASSWORD = "JWD123";
+    const EXPIRE_DATE = new Date("2027-02-01T00:00:00");
+    const API_BASE = "https://fapi.binance.com";
+
+    let MODE = 4;
+    let allShown = false;
+    let AUTO = false;
+    let lastAutoKey = "";
+    let TOP10_DATA = [];
+
+    const TOP4 = ["ADA","AVAX","BTC","DOGE","ETH","GTC","GWEI","LINK","LOBSTER","NEAR","PEPE","RESOLV","SOL","SUI","XRP","ZKP"];
+    const TOP8 = ["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","PEPE","TON"];
+
+    const byId = (id) => document.getElementById(id);
+
+    if (Date.now() > EXPIRE_DATE.getTime()) {
+      byId("login").style.display = "none";
+      byId("expired").style.display = "block";
+    }
+
+    function fmt(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return "0.00";
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(2) + "K";
+      return n.toFixed(2);
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    }
+
+    function setMode(mode) {
+      if (mode !== 4 && mode !== 8) return;
+
+      MODE = mode;
+      byId("tab4").className = mode === 4 ? "tab-btn active" : "tab-btn";
+      byId("tab8").className = mode === 8 ? "tab-btn active" : "tab-btn";
+      byId("allBtns").replaceChildren();
+      allShown = false;
+      byId("allBtn").innerText = "كل العملات - اضغط للعرض";
+      makeTopBtns();
+      showNextFunding();
+    }
+
+    function login() {
+      if (Date.now() > EXPIRE_DATE.getTime()) {
+        alert("EXPIRED - Contact @GA73D");
+        return;
+      }
+
+      const password = byId("pass").value.trim();
+      if (password === PASSWORD) {
+        byId("login").style.display = "none";
+        byId("main").style.display = "block";
+        showNextFunding();
+        makeTopBtns();
+      } else {
+        byId("wrong").style.display = "block";
+      }
+    }
+
+    function toggleAuto() {
+      AUTO = byId("autoCheck").checked;
+      if (AUTO) {
+        alert("تم تشغيل الفحص التلقائي - بيقسم العملات لـ 5% و 10% قبل كل تمويل بـ 3 دقايق، خلي الصفحة مفتوحة");
+      }
+    }
+
+    function makeTopBtns() {
+      const box = byId("topBtns");
+      box.replaceChildren();
+
+      const list = MODE === 4 ? TOP4 : TOP8;
+      list.slice().sort().forEach((coin) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "coin-btn";
+        button.innerText = coin === "LOBSTER" ? "🦞龙虾" : coin;
+        button.addEventListener("click", () => {
+          byId("coin").value = coin;
+          getCoin();
+        });
+        box.appendChild(button);
+      });
+    }
+
+    async function loadAll() {
+      const box = byId("allBtns");
+      const button = byId("allBtn");
+
+      if (allShown) {
+        box.replaceChildren();
+        button.innerText = "كل العملات - اضغط للعرض";
+        allShown = false;
+        return;
+      }
+
+      box.innerText = "Loading...";
+      button.innerText = "جاري التحميل...";
+
+      try {
+        const info = await fetchJson(`${API_BASE}/fapi/v1/fundingInfo`);
+        const coins = info
+          .filter((item) => Number(item.fundingIntervalHours) === MODE)
+          .map((item) => item.symbol.replace(/USDT$/, ""))
+          .sort();
+
+        box.replaceChildren();
+        const label = document.createElement("div");
+        label.style.cssText = "width:100%;font-size:13px;color:#aaa";
+        label.textContent = `عدد عملات ${MODE}H: ${coins.length} - مرتبة ابجدي A-Z`;
+        box.appendChild(label);
+
+        coins.forEach((coin) => {
+          const coinButton = document.createElement("button");
+          coinButton.type = "button";
+          coinButton.className = "coin-btn";
+          coinButton.textContent = coin;
+          coinButton.addEventListener("click", () => {
+            byId("coin").value = coin;
+            getCoin();
+            window.scrollTo(0, 0);
+          });
+          box.appendChild(coinButton);
+        });
+
+        button.innerText = "اخفاء - اضغط للاخفاء";
+        allShown = true;
+      } catch (error) {
+        box.textContent = "Error loading coins";
+        button.innerText = "كل العملات - اضغط للعرض";
+      }
+    }
+
+    function showNextFunding() {
+      const now = new Date();
+      const nowUtc = new Date(now.getTime() + now.getTimezoneOffset() * 60000);
+      const hours = MODE === 4 ? [0, 4, 8, 12, 16, 20] : [0, 8, 16];
+      let next = null;
+
+      for (const hour of hours) {
+        const candidate = new Date(nowUtc);
+        candidate.setUTCHours(hour, 0, 0, 0);
+        if (candidate > nowUtc) {
+          next = candidate;
+          break;
+        }
+      }
+
+      if (!next) {
+        next = new Date(nowUtc);
+        next.setUTCDate(next.getUTCDate() + 1);
+        next.setUTCHours(hours[0], 0, 0, 0);
+      }
+
+      const diff = next.getTime() - nowUtc.getTime();
+      const hh = Math.floor(diff / 3600000);
+      const mm = Math.floor((diff % 3600000) / 60000);
+      const ss = Math.floor((diff % 60000) / 1000);
+      const local = new Date(next.getTime() - now.getTimezoneOffset() * 60000);
+      const localTime = `${String(local.getUTCHours()).padStart(2, "0")}:${String(local.getUTCMinutes()).padStart(2, "0")}`;
+      const utcTime = `${String(next.getUTCHours()).padStart(2, "0")}:00`;
+
+      byId("fundingBox").innerHTML =
+        `Next Funding ${MODE}H<br><b>Your Time: ${localTime}</b> | UTC: ${utcTime}<br>Left: ${hh}h ${mm}m ${ss}s`;
+
+      if (AUTO && byId("main").style.display === "block") {
+        const key = next.toISOString();
+        const minutesLeft = diff / 60000;
+        if (minutesLeft <= 3 && minutesLeft > 0 && lastAutoKey !== key) {
+          lastAutoKey = key;
+          autoScanAll();
+        }
+      }
+    }
+
+    setInterval(() => {
+      if (byId("main").style.display === "block") showNextFunding();
+    }, 1000);
+
+    function drawChart(klines, entry, target, type) {
+      const canvas = byId("chart");
+      canvas.style.display = "block";
+
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, width, height);
+
+      if (!Array.isArray(klines) || klines.length === 0) return;
+
+      const highs = klines.map((k) => Number(k[2])).filter(Number.isFinite);
+      const lows = klines.map((k) => Number(k[3])).filter(Number.isFinite);
+      let maxPrice = Math.max(...highs, entry, target);
+      let minPrice = Math.min(...lows, entry, target);
+      const padding = (maxPrice - minPrice) * 0.1 || Math.abs(maxPrice) * 0.01 || 1;
+      maxPrice += padding;
+      minPrice -= padding;
+
+      const y = (price) => height - ((price - minPrice) / (maxPrice - minPrice)) * height;
+      const barWidth = width / klines.length;
+
+      klines.forEach((kline, index) => {
+        const open = Number(kline[1]);
+        const high = Number(kline[2]);
+        const low = Number(kline[3]);
+        const close = Number(kline[4]);
+        const color = close >= open ? "#00ff88" : "#ff3b3b";
+        const x = index * barWidth;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x + barWidth / 2, y(high));
+        ctx.lineTo(x + barWidth / 2, y(low));
+        ctx.stroke();
+
+        const top = y(Math.max(open, close));
+        const bodyHeight = Math.max(1, Math.abs(y(open) - y(close)));
+        ctx.fillRect(x + 2, top, Math.max(1, barWidth - 4), bodyHeight);
+      });
+
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#f0b90b";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y(entry));
+      ctx.lineTo(width, y(entry));
+      ctx.stroke();
+      ctx.fillStyle = "#f0b90b";
+      ctx.fillText(`Entry ${entry.toFixed(4)}`, 5, y(entry) - 5);
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = type === "UP" ? "#00ff88" : "#ff3b3b";
+      ctx.beginPath();
+      ctx.moveTo(0, y(target));
+      ctx.lineTo(width, y(target));
+      ctx.stroke();
+      ctx.fillStyle = type === "UP" ? "#00ff88" : "#ff3b3b";
+      ctx.fillText(`Target ${target.toFixed(4)} ${type}`, 5, y(target) - 5);
+    }
+
+    async function get48h(symbol) {
+      try {
+        const klines = await fetchJson(
+          `${API_BASE}/fapi/v1/klines?symbol=${encodeURIComponent(symbol)}&interval=1h&limit=48`
+        );
+
+        if (!Array.isArray(klines)) return null;
+
+        let totalVolume = 0;
+        let totalQuote = 0;
+        let buyVolume = 0;
+        let buyQuote = 0;
+
+        klines.forEach((kline) => {
+          totalVolume += Number(kline[5]) || 0;
+          totalQuote += Number(kline[7]) || 0;
+          buyVolume += Number(kline[9]) || 0;
+          buyQuote += Number(kline[10]) || 0;
+        });
+
+        const sellVolume = Math.max(0, totalVolume - buyVolume);
+        const sellQuote = Math.max(0, totalQuote - buyQuote);
+        const buyPct = totalVolume > 0 ? (buyVolume / totalVolume) * 100 : 0;
+        const sellPct = 100 - buyPct;
+
+        return { totalVolume, totalQuote, buyVolume, buyQuote, sellVolume, sellQuote, buyPct, sellPct };
+      } catch (error) {
+        return null;
+      }
+    }
+
+    async function calcOne(symbol, fundingHours) {
+      const interval = fundingHours === 4 ? "2h" : "4h";
+
+      try {
+        const klines = await fetchJson(
+          `${API_BASE}/fapi/v1/klines?symbol=${encodeURIComponent(symbol)}&interval=${interval}&limit=2`
+        );
+        const candle = Array.isArray(klines) ? klines[0] : null;
+        if (!candle) return null;
+
+        const open = Number(candle[1]);
+        const high = Number(candle[2]);
+        const low = Number(candle[3]);
+        const close = Number(candle[4]);
+        const volume = Number(candle[5]);
+        const quoteVolume = Number(candle[7]);
+
+        if (![open, high, low, close].every(Number.isFinite) || open <= 0) return null;
+
+        const premium = await fetchJson(
+          `${API_BASE}/fapi/v1/premiumIndex?symbol=${encodeURIComponent(symbol)}`
+        );
+        const funding = Number(premium.lastFundingRate) * 100;
+        if (!Number.isFinite(funding)) return null;
+
+        let range;
+        let target;
+        let net;
+        let type;
+
+        if (close >= open) {
+          range = close - low;
+          target = open + range;
+          net = target * (1 - funding / 100);
+          type = "UP";
+        } else {
+          range = high - close;
+          target = open - range;
+          net = target * (1 + funding / 100);
+          type = "DOWN";
+        }
+
+        const pct = ((net - open) / open) * 100;
+        if (!Number.isFinite(pct)) return null;
+
+        return {
+          symbol, fundingHours, open, funding, net, type, pct,
+          absPct: Math.abs(pct), volume, quoteVolume
+        };
+      } catch (error) {
+        return null;
+      }
+    }
+
+    async function doScan(threshold) {
+      const info = await fetchJson(`${API_BASE}/fapi/v1/fundingInfo`);
+      const all = info.filter((item) => [4, 8].includes(Number(item.fundingIntervalHours)));
+      const results = [];
+
+      for (const item of all) {
+        const fundingHours = Number(item.fundingIntervalHours);
+        const result = await calcOne(item.symbol, fundingHours);
+
+        if (result && result.absPct >= threshold) {
+          const data48h = await get48h(item.symbol);
+          if (data48h) result.d48 = data48h;
+          results.push(result);
+        }
+      }
+
+      results.sort((a, b) => b.absPct - a.absPct);
+      return results;
+    }
+
+    function bsHtmlSmall(result) {
+      if (!result.d48) return "";
+
+      const data = result.d48;
+      const signal = data.buyPct >= 55
+        ? "🟢 شراء قوي"
+        : data.buyPct <= 45 ? "🔴 بيع قوي" : "⚪ متوازن";
+
+      return `<div style="font-size:13px;color:#aaa">📊 48H: شراء <b style="color:#00ff88">${data.buyPct.toFixed(1)}%</b> | بيع <b style="color:#ff3b3b">${data.sellPct.toFixed(1)}%</b> - ${signal}<br>حجم 48H: ${fmt(data.totalVolume)} ${result.symbol.replace("USDT","")} / ${fmt(data.totalQuote)} USDT</div><div class="bs-bar"><div class="bs-buy" style="width:${data.buyPct}%"></div></div>`;
+    }
+
+    function renderResults(results, threshold) {
+      const box = byId("scanRes");
+
+      if (results.length === 0) {
+        box.textContent = `ما في ولا عملة هدفها +${threshold}% / -${threshold}% الحين`;
+        return;
+      }
+
+      let html = `<div style="margin-top:15px;font-weight:bold">🔥 لقينا ${results.length} عملة هدفها اكثر من ${threshold}% صعود او هبوط:</div>`;
+
+      results.forEach((result) => {
+        const className = result.type === "UP" ? "up" : "down";
+        const arrow = result.type === "UP" ? "🟢 صعود" : "🔴 هبوط";
+        const tag = result.absPct >= 30 ? "🔥🔥 +30%"
+          : result.absPct >= 20 ? "🔥 +20%"
+          : result.absPct >= 10 ? "✅ +10%" : "💡 +5%";
+        const coinName = result.symbol.replace("USDT", "");
+
+        html += `<div class="strong-card"><div><b>${coinName}</b> - ${result.fundingHours}H - <span class="${className}">${arrow} ${result.pct.toFixed(2)}%</span> - ${tag}</div><div>Entry: <b>${result.open.toFixed(4)}</b> | Target: <b>${result.net.toFixed(4)}</b></div><div style="font-size:13px;color:#aaa">Funding: ${result.funding.toFixed(4)}%</div><div style="font-size:13px;color:#aaa">حجم العملة: <b style="color:#fff">${fmt(result.volume)} ${coinName}</b> | حجم USDT: <b style="color:#fff">${fmt(result.quoteVolume)} USDT</b></div>${bsHtmlSmall(result)}<button type="button" onclick="selectResultCoin('${coinName}',${result.fundingHours})" style="margin-top:8px;padding:8px">عرض الشموع + 48H</button></div>`;
+      });
+
+      box.innerHTML = html;
+    }
+
+    function selectResultCoin(coin, fundingHours) {
+      byId("coin").value = coin;
+      setMode(fundingHours);
+      getCoin();
+      window.scrollTo(0, 0);
+    }
+
+    function showTop10() {
+      const box = byId("scanRes");
+
+      if (TOP10_DATA.length === 0) {
+        box.textContent = "ما في بيانات، اضغط بحث اول";
+        return;
+      }
+
+      let html = `<div style="margin-top:15px;font-weight:bold">🔥 اقوى 10 عملات شراء / بيع - اخر 48H:</div>`;
+
+      TOP10_DATA.forEach((result, index) => {
+        const coinName = result.symbol.replace("USDT", "");
+        const data = result.d48;
+        const className = result.type === "UP" ? "up" : "down";
+        const arrow = result.type === "UP" ? "🟢 صعود" : "🔴 هبوط";
+        const signal = data.buyPct >= 60 ? "🟢🟢 شراء قوي جدا"
+          : data.buyPct >= 55 ? "🟢 شراء قوي"
+          : data.buyPct <= 40 ? "🔴🔴 بيع قوي جدا"
+          : data.buyPct <= 45 ? "🔴 بيع قوي" : "⚪ متوازن";
+
+        html += `<div class="strong-card"><div><b>#${index + 1} ${coinName}</b> - ${result.fundingHours}H - ${signal}</div><div class="${className}">${arrow} هدف ${result.pct.toFixed(2)}% - Entry: <b>${result.open.toFixed(4)}</b> | Target: <b>${result.net.toFixed(4)}</b></div><div style="font-size:13px;color:#aaa">Funding: ${result.funding.toFixed(4)}%</div>${bsHtmlSmall(result)}<button type="button" onclick="selectResultCoin('${coinName}',${result.fundingHours})" style="margin-top:8px;padding:8px">عرض الشموع</button></div>`;
+      });
+
+      box.innerHTML = html;
+      byId("top10Show").style.display = "none";
+    }
+
+    async function scanTop10() {
+      const box = byId("scanRes");
+      const button = byId("top10Btn");
+      button.disabled = true;
+      button.innerText = "جاري البحث...";
+      box.textContent = "جاري فحص كل العملات 48H، ممكن ياخذ 2-3 دقايق...";
+
+      try {
+        const info = await fetchJson(`${API_BASE}/fapi/v1/fundingInfo`);
+        const all = info.filter((item) => [4, 8].includes(Number(item.fundingIntervalHours)));
+        const results = [];
+
+        for (let index = 0; index < all.length; index++) {
+          const item = all[index];
+          const fundingHours = Number(item.fundingIntervalHours);
+          const data48h = await get48h(item.symbol);
+          if (!data48h) continue;
+
+          const result = await calcOne(item.symbol, fundingHours);
+          if (!result) continue;
+
+          result.d48 = data48h;
+          result.strength = Math.abs(data48h.buyPct - 50);
+          results.push(result);
+
+          if (index % 10 === 0) {
+            box.textContent = `تم فحص ${index} / ${all.length} ...`;
+          }
+        }
+
+        results.sort((a, b) => b.strength - a.strength);
+        TOP10_DATA = results.slice(0, 10);
+
+        if (TOP10_DATA.length === 0) {
+          box.textContent = "ما لقينا عملات";
+        } else {
+          const first = TOP10_DATA[0];
+          const firstCoin = first.symbol.replace("USDT", "");
+          box.innerHTML = `✅ لقينا اقوى 10 عملات شراء / بيع<br>اقوى واحد: ${firstCoin} - شراء ${first.d48.buyPct.toFixed(1)}% / بيع ${first.d48.sellPct.toFixed(1)}%`;
+          byId("top10Show").style.display = "block";
+
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("JWD - TOP 10", {
+              body: `لقينا اقوى 10 - الاول ${firstCoin} شراء ${first.d48.buyPct.toFixed(1)}%`
+            });
+          }
+        }
+      } catch (error) {
+        box.textContent = "Error في البحث، حاول مرة ثانية";
+      } finally {
+        button.disabled = false;
+        button.innerText = "🔥 بحث تلقائي - اقوى 10 شراء / بيع 48H";
+      }
+    }
+
+    async function scanStrong(threshold) {
+      const box = byId("scanRes");
+      box.textContent = `جاري فحص ${threshold}% ... ممكن ياخذ 1-2 دقيقة...`;
+
+      try {
+        const results = await doScan(threshold);
+        renderResults(results, threshold);
+      } catch (error) {
+        box.textContent = "Error في الفحص، حاول مرة ثانية";
+      }
+    }
+
+    async function autoScanAll() {
+      const box = byId("scanRes");
+      box.textContent = "⏰ وقت التمويل قرب - جاري الفحص التلقائي 5% / 10% + TOP 10 ...";
+
+      try {
+        const results = await doScan(5);
+        const above10 = results.filter((result) => result.absPct >= 10);
+        const above5 = results.filter((result) => result.absPct >= 5 && result.absPct < 10);
+
+        box.innerHTML = `<div style="margin-top:15px;font-weight:bold">⏰ فحص تلقائي - وقت التمويل</div><div style="margin-top:10px">✅ فوق 10%: ${above10.length} عملة</div><div>💡 فوق 5%: ${above5.length} عملة</div>`;
+        renderResults(results, 5);
+        await scanTop10();
+      } catch (error) {
+        box.textContent = "Error في الفحص التلقائي";
+      }
+    }
+
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().catch(() => {});
+    }
+
+    async function getCoin() {
+      if (Date.now() > EXPIRE_DATE.getTime()) {
+        alert("EXPIRED - Contact @GA73D");
+        return;
+      }
+
+      const input = byId("coin");
+      let coin = input.value.trim().toUpperCase();
+      if (!coin) return;
+      if (coin.includes("龙虾")) coin = "LOBSTER";
+      if (!coin.endsWith("USDT")) coin += "USDT";
+
+      const resultBox = byId("res");
+      resultBox.style.display = "block";
+      resultBox.textContent = "Loading...";
+      byId("chart").style.display = "none";
+
+      try {
+        const info = await fetchJson(`${API_BASE}/fapi/v1/fundingInfo`);
+        const found = info.find((item) => item.symbol === coin);
+
+        if (!found) {
+          resultBox.textContent = "Coin not found";
+          return;
+        }
+
+        const hours = Number(found.fundingIntervalHours);
+        if (hours !== MODE) {
+          resultBox.textContent = `This coin funding is ${hours}H not ${MODE}H - غير وضع ${hours}H`;
+          return;
+        }
+
+        const interval = MODE === 4 ? "2h" : "4h";
+        const klines = await fetchJson(
+          `${API_BASE}/fapi/v1/klines?symbol=${encodeURIComponent(coin)}&interval=${interval}&limit=30`
+        );
+
+        if (!Array.isArray(klines) || klines.length < 2) {
+          resultBox.textContent = "لا توجد بيانات شموع كافية";
+          return;
+        }
+
+        const candle = klines[klines.length - 2];
+        const open = Number(candle[1]);
+        const high = Number(candle[2]);
+        const low = Number(candle[3]);
+        const close = Number(candle[4]);
+        const volume = Number(candle[5]);
+        const quoteVolume = Number(candle[7]);
+
+        if (![open, high, low, close].every(Number.isFinite) || open <= 0) {
+          resultBox.textContent = "بيانات الشمعة غير صالحة";
+          return;
+        }
+
+        const coinName = coin.replace("USDT", "");
+        const premium = await fetchJson(
+          `${API_BASE}/fapi/v1/premiumIndex?symbol=${encodeURIComponent(coin)}`
+        );
+        const funding = Number(premium.lastFundingRate) * 100;
+
+        if (!Number.isFinite(funding)) {
+          resultBox.textContent = "بيانات التمويل غير صالحة";
+          return;
+        }
+
+        let target;
+        let net;
+        let type;
+        let className;
+
+        if (close >= open) {
+          target = open + (close - low);
+          net = target * (1 - funding / 100);
+          type = "UP";
+          className = "up";
+        } else {
+          target = open - (high - close);
+          net = target * (1 + funding / 100);
+          type = "DOWN";
+          className = "down";
+        }
+
+        const data48h = await get48h(coin);
+        let buySellHtml = "";
+
+        if (data48h) {
+          const signal = data48h.buyPct >= 55
+            ? "🟢 شراء قوي"
+            : data48h.buyPct <= 45 ? "🔴 بيع قوي" : "⚪ متوازن";
+
+          buySellHtml = `<div class="bs-box"><div style="font-weight:bold">📊 اخر 48 ساعة - شراء / بيع</div><div style="font-size:13px;color:#aaa">حجم 48H: <b style="color:#fff">${fmt(data48h.totalVolume)} ${coinName}</b> | <b style="color:#fff">${fmt(data48h.totalQuote)} USDT</b></div><div class="bs-bar"><div class="bs-buy" style="width:${data48h.buyPct}%"></div></div><div style="font-size:13px"><span style="color:#00ff88">🟢 شراء: ${data48h.buyPct.toFixed(1)}% - ${fmt(data48h.buyVolume)} ${coinName} / ${fmt(data48h.buyQuote)} USDT</span><br><span style="color:#ff3b3b">🔴 بيع: ${data48h.sellPct.toFixed(1)}% - ${fmt(data48h.sellVolume)} ${coinName} / ${fmt(data48h.sellQuote)} USDT</span></div><div style="margin-top:6px;font-weight:bold">${signal}</div></div>`;
+        }
+
+        resultBox.innerHTML = `<div>${coin} - ${MODE}H</div><div class="${className}">${type}</div><div class="entry">Entry (Open): <b>${open.toFixed(4)}</b></div><div class="funding-rate">Funding: <b>${funding.toFixed(4)}%</b></div><div class="volume">حجم الشمعة: <b>${fmt(volume)} ${coinName}</b><br>حجم USDT: <b>${fmt(quoteVolume)} USDT</b></div>${buySellHtml}<div style="font-size:13px;color:#aaa;margin-top:10px">Target</div><div class="big">${net.toFixed(4)}</div>`;
+        drawChart(klines, open, net, type);
+      } catch (error) {
+        resultBox.textContent = "Error, check coin name";
+      }
+    }
+  </script>
+</body>
+</html>
