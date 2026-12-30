@@ -72,7 +72,8 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
 
   <div style="margin-top:12px;padding:12px;border:1px solid #229ED9;border-radius:12px">
     <b style="color:#38bdf8">📩 طلب اشتراك / تجديد</b>
-    <input type="text" id="tgId" placeholder="آيدي التلجرام حقك @username أو الرقم">
+    <input type="text" id="tgId" inputmode="numeric" placeholder="ID Telegram الرقمي مثال: 123456789">
+    <div style="font-size:12px;color:#aaa">ID Telegram الرقمي تجيبه من بوت @userinfobot</div>
     <div style="display:flex;gap:6px">
       <button class="btnBig planBtn" data-plan="يومي 1.5$" data-amount="1.5" onclick="pickPlan(this)" style="flex:1;background:#222;color:#fff">يومي 1.5$</button>
       <button class="btnBig planBtn" data-plan="أسبوعي 5$" data-amount="5" onclick="pickPlan(this)" style="flex:1;background:#222;color:#fff">أسبوعي 5$</button>
@@ -382,13 +383,14 @@ function pickPlan(btn){
 }
 function sendSub(){
   const tg=$("tgId").value.trim();
-  if(!tg){$("loginMsg").innerHTML="اكتب آيدي التلجرام حقك أول";return;}
+  if(!tg){$("loginMsg").innerHTML="اكتب ID Telegram الرقمي حقك أول";return;}
+  if(!/^\d+$/.test(tg)){$("loginMsg").innerHTML="حط ID Telegram الرقمي بس، بدون @<br>تجيبه من بوت @userinfobot";return;}
   if(!selectedPlan){$("loginMsg").innerHTML="اختر الخطة أول: يومي / أسبوعي / شهري";return;}
   const verify="JWD-"+Math.random().toString(36).slice(2,8).toUpperCase();
   try{localStorage.setItem("jwdVerify",verify);}catch(e){}
   const s=savedSub();
   const msg="📩 طلب اشتراك JWD_DARK-TRADER\n"+
-    "👤 آيدي التلجرام: "+tg+"\n"+
+    "👤 ID Telegram: "+tg+"\n"+
     "📦 الخطة: "+selectedPlan+"\n"+
     "💳 الدفع: "+selectedAmount+" USDT على بينانس ID: 1011141064\n"+
     "📸 صورة الدفع: مرفقة مع الرسالة\n"+
@@ -595,7 +597,7 @@ async function search5(){
   }catch(e){showResult("🔥 +5% / -5%","خطأ - افتح من Chrome وشغل VPN");}
 }
 async function searchBeforeFunding(){
-  showResult("⏰  التمويل","جاري البحث... انتظر");
+  showResult("⏰ قبل التمويل","جاري البحث... انتظر");
   try{
     const [info,premiums]=await Promise.all([fetchJSON("/fapi/v1/fundingInfo"),fetchJSON("/fapi/v1/premiumIndex")]);
     const hours={};info.forEach(i=>hours[i.symbol]=Number(i.fundingIntervalHours));
@@ -771,10 +773,10 @@ $("autoCheck").addEventListener("change",async e=>{
   if(autoEnabled&&"Notification"in window&&Notification.permission==="default")
     await Notification.requestPermission();
 });
-/* آيدي التلجرام يتعبّى تلقائي لو فتح البوت من داخل التلجرام */
+/* ID Telegram الرقمي يتعبّى تلقائي لو فتح البوت من داخل التلجرام */
 try{
   const u=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe?Telegram.WebApp.initDataUnsafe.user:null;
-  if(u)$("tgId").value=u.username?"@"+u.username:String(u.id);
+  if(u)$("tgId").value=String(u.id);
 }catch(e){}
 /* دخول تلقائي لو اشتراكه لسه شغال على نفس الجهاز */
 (function(){
@@ -785,4 +787,3 @@ try{
 </script>
 </body>
 </html>
-
