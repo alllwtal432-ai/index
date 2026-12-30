@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JWD_DARK-TRADER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--border:#333;--yellow:#ffc300;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}
@@ -12,96 +13,110 @@ body{margin:0;padding:12px;background:var(--bg);color:#fff;font-family:Arial,san
 input{width:100%;margin:5px 0;padding:9px;border:0;border-radius:10px;background:#2a2a2a;color:#fff;text-align:center;font-size:15px}
 button{border:0;border-radius:10px;font-weight:bold;cursor:pointer}
 .btnBig{width:100%;margin:4px 0;padding:10px;background:var(--yellow);color:#000;font-size:16px}
-.btnRow{display:flex;gap:6px}
-.btnRow .btnBig{flex:1}
+.btnRow{display:flex;gap:6px}.btnRow .btnBig{flex:1}
 .btnBlue{flex:1;margin:4px 0;padding:10px;background:#2563eb;color:#fff;font-size:14px}
-.top2,.btn4{display:flex;gap:8px} 
+.top2,.btn4,.row2{display:flex;gap:8px}
 .top2 button{flex:1;padding:10px;background:#222;color:#fff;font-size:17px}
 .top2 button.active{background:var(--yellow);color:#000}
 .btn4{gap:5px;flex-wrap:wrap}
 .btn4 button{flex:1 1 30%;padding:9px 2px;background:#22c55e;color:#000;font-size:11px}
 .btnCheap{width:100%;margin-top:6px;padding:10px;background:#a855f7;color:#fff;font-size:14px}
 .btnAbove8{width:100%;margin-top:6px;padding:10px;background:#f97316;color:#fff;font-size:14px}
-.row2{display:flex;flex-direction:column;gap:6px}
-.row2>div{padding:8px 12px;background:#1a1a1a;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.row2 .lbl{color:#aaa;font-size:15px}
-.row2 .val{margin-top:2px;font-size:21px;font-weight:bold}
+.row2>div{flex:1;padding:14px;background:#1a1a1a;border:1px solid var(--border);border-radius:14px}
+.row2 .lbl{color:#aaa;font-size:17px}.row2 .val{margin-top:10px;font-size:22px;font-weight:bold}
 .bar{display:flex;height:14px;margin:8px 0;overflow:hidden;border-radius:7px}
 .mcapBox{margin-top:12px;padding:12px;background:#1a1a1a;border:1px solid var(--border);border-radius:14px}
 .mcapBar{height:16px;margin:8px 0;overflow:hidden;border-radius:8px;background:#333}
 .mcapFill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);border-radius:8px;transition:width .6s}
 .fbox,.dbox,.tbox,.cbox{margin:8px 0;padding:10px;text-align:center;border-radius:12px;cursor:pointer}
-.fbox{border:1px solid #facc15;background:#1a1a0f}
-.dbox{border:1px solid #a855f7;background:#170f1a}
-.tbox{border:1px solid #ff5722;background:#1a0f0f}
-.cbox{border:1px solid #38bdf8;background:#0f1a22}
+.fbox{border:1px solid #facc15;background:#1a1a0f}.dbox{border:1px solid #a855f7;background:#170f1a}
+.tbox{border:1px solid #ff5722;background:#1a0f0f}.cbox{border:1px solid #38bdf8;background:#0f1a22}
 .ball{display:inline-flex;width:68px;height:68px;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-size:24px;font-weight:bold}
 .ballGreen{background:radial-gradient(circle at 30% 30%,#7cffb2,#00c853)}
-.ballSmall{width:48px;height:48px;font-size:14px;flex:0 0 48px}
+.ballRed{background:radial-gradient(circle at 30% 30%,#ff8a80,#d50000)}
 .ballSmall{width:62px;height:62px;font-size:18px}
 .ballsRow{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
 .vs{color:#aaa;font-size:20px;font-weight:bold}
-.dotsGreen{color:var(--green);letter-spacing:4px}
-.dotsYellow{color:var(--yellow);letter-spacing:4px}
+.dotsGreen{color:var(--green);letter-spacing:4px}.dotsYellow{color:var(--yellow);letter-spacing:4px}
 #chart{width:100%;background:#000;border-radius:10px;margin-top:10px}
 .coinBtn{width:30%;padding:7px 0;background:#222;color:#fff;border:1px solid #333;font-size:13px}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
 .allBtn{width:95%;margin-top:8px;padding:9px;background:#222;color:var(--yellow);border:1px solid var(--yellow);font-size:14px}
 .contact{margin:10px 0;font-size:14px;line-height:1.6}
+.cLine{display:flex;align-items:center;justify-content:center;gap:6px}
 .icon{width:36px;height:36px;border-radius:50%;vertical-align:middle}
 a{color:var(--yellow);font-weight:bold;text-decoration:none}
+.planCard{flex:1;padding:12px;background:#1a1a1a;border:1px solid #333;border-radius:12px}
 @media(max-width:400px){.btn4 button{flex:1 1 45%}.row2{gap:6px}}
 </style>
 </head>
 <body>
 
 <div id="loginBox" class="box">
-  <svg class="icon" style="width:72px;height:72px" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="50" fill="#0a0a0a"/>
-    <g fill="#f0b90b">
-      <polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/>
-      <polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/>
-      <polygon points="14,50 24,40 34,50 24,60"/>
-      <polygon points="86,50 76,40 66,50 76,60"/>
-      <polygon points="50,40 60,50 50,60 40,50"/>
-    </g>
-  </svg>
+  <svg class="icon" style="width:72px;height:72px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg>
   <h2>JWD_DARK-TRADER</h2>
   <div class="contact">
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg>
-    <span>ID: 1011141064</span>
+    <div class="cLine"><svg style="width:20px;height:20px" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg><span>ID: 1011141064</span></div>
+    <div class="cLine"><svg style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg><a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div>
   </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg>
-    <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a>
+
+  <div style="display:flex;gap:8px;margin:10px 0">
+    <div class="planCard"><b style="color:#ffc300;font-size:18px">يومي</b><br>يوم واحد<br><b style="font-size:22px">1.5$</b></div>
+    <div class="planCard"><b style="color:#ffc300;font-size:18px">أسبوعي</b><br>7 أيام<br><b style="font-size:22px">5$</b></div>
+    <div class="planCard" style="border-color:#ffc300"><b style="color:#ffc300;font-size:18px">شهري 🔥</b><br>30 يوم<br><b style="font-size:22px">15$</b></div>
   </div>
-</div>
-  <input type="password" id="pass" placeholder="Password">
-  <button class="btnBig" onclick="login()">LOGIN</button>
+
+  <input type="text" id="pass" placeholder="كود التفعيل JWD-D / JWD-W / JWD-M">
+  <button class="btnBig" onclick="login()">تفعيل / تجديد الاشتراك</button>
+  <button class="btnBig" id="backBtn" onclick="backToBot()" style="display:none;background:#222;color:#fff">⬅️ رجوع للبوت</button>
+
+  <div style="margin-top:12px;padding:12px;border:1px solid #229ED9;border-radius:12px">
+    <b style="color:#38bdf8">📩 طلب اشتراك / تجديد</b>
+    <input type="text" id="tgId" placeholder="آيدي التلجرام حقك @username أو الرقم">
+    <div style="display:flex;gap:6px">
+      <button class="btnBig planBtn" data-plan="يومي 1.5$" data-amount="1.5" onclick="pickPlan(this)" style="flex:1;background:#222;color:#fff">يومي 1.5$</button>
+      <button class="btnBig planBtn" data-plan="أسبوعي 5$" data-amount="5" onclick="pickPlan(this)" style="flex:1;background:#222;color:#fff">أسبوعي 5$</button>
+      <button class="btnBig planBtn" data-plan="شهري 15$" data-amount="15" onclick="pickPlan(this)" style="flex:1;background:#222;color:#fff">شهري 15$</button>
+    </div>
+    <div style="margin:8px 0;padding:12px;border:1px solid #f0b90b;border-radius:12px;background:#1a1a0f;line-height:1.8">
+      <b style="color:#ffc300;font-size:16px">💳 ادفع هنا أول</b><br>
+      <span style="font-size:14px">بينانس ID:</span>
+      <b id="binanceId" style="font-size:20px;color:#fff">1011141064</b>
+      <button id="copyIdBtn" onclick="copyBinanceId()" style="padding:6px 12px;background:#f0b90b;color:#000;font-size:13px">📋 نسخ</button><br>
+      <span style="font-size:14px">المبلغ:</span>
+      <b id="payAmount" style="font-size:20px;color:#22c55e">اختر الخطة أول</b><br>
+      <span style="font-size:13px;color:#ffc300">📸 بعد الدفع صوّر شاشة الدفع، وارسل الصورة مع الطلب بالتلجرام</span>
+    </div>
+    <button class="btnBig" onclick="sendSub()" style="background:#229ED9;color:#fff">📨 إرسال طلب الاشتراك لصاحب البوت</button>
+    <div style="font-size:12px;color:#aaa;margin-top:6px">رقم جهازك بيترسل تلقائي مع الطلب، والكود بيقفل على جهازك بس، والتجديد ينضاف فوق باقي أيامك 🔒</div>
+  </div>
+
+  <div id="adminBox" style="display:none;margin-top:12px;padding:12px;border:1px dashed #ffc300;border-radius:12px">
+    <b style="color:#ffc300">👑 توليد أكواد المشتركين</b>
+    <input type="text" id="devIdInput" placeholder="رقم جهاز المشترك JWD-DEV-XXXXXX">
+    <div style="display:flex;gap:6px">
+      <button class="btnBig" onclick="genCode('D')" style="flex:1">يومي 1.5$</button>
+      <button class="btnBig" onclick="genCode('W')" style="flex:1">أسبوعي 5$</button>
+      <button class="btnBig" onclick="genCode('M')" style="flex:1">شهري 15$</button>
+    </div>
+    <input type="text" id="genCode" readonly placeholder="الكود بيطلع هنا">
+    <button class="btnBig" onclick="copyGenCode()">📋 نسخ الكود</button>
+  </div>
   <div id="loginMsg" style="color:#ff5252;margin-top:8px"></div>
 </div>
 
 <div id="main" style="display:none">
   <div class="box">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <span>
-        <svg class="icon" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="50" fill="#0a0a0a"/>
-          <g fill="#f0b90b">
-            <polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/>
-            <polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/>
-            <polygon points="14,50 24,40 34,50 24,60"/>
-            <polygon points="86,50 76,40 66,50 76,60"/>
-            <polygon points="50,40 60,50 50,60 40,50"/>
-          </g>
-        </svg>
-        <b style="color:#ffc300">JWD_DARK-TRADER</b>
-      </span>
-      <div class="contact" style="margin:0;text-align:left">
-      <div class="cLine"><span>:</span><svg class="cIconSq" style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg><span>ID: 1011141064</span></div>
-<div class="cLine"><svg class="cIcon" style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg><a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div>
+      <span><svg class="icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg> <b style="color:#ffc300">JWD_DARK-TRADER</b></span>
+      <div class="contact" style="margin:0;text-align:left;font-size:12px">
+        <div class="cLine"><svg style="width:20px;height:20px" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg><span>ID: 1011141064</span></div>
+        <div class="cLine"><svg style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg><a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div>
       </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px">
+      <span id="subInfo" style="color:#22c55e;font-size:13px"></span>
+      <button onclick="showRenew()" style="padding:6px 12px;background:#229ED9;color:#fff;font-size:13px">🔄 تجديد الاشتراك</button>
     </div>
     <div class="top2" style="margin-top:12px">
       <button id="b4" class="active" onclick="setMode(4)">4H</button>
@@ -110,7 +125,7 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
     <input id="sym" placeholder="Enter Coin Example: GTC">
     <div class="btnRow">
       <button class="btnBig" onclick="loadAll()">CALCULATE</button>
-      <button class="btnBlue" onclick="searchTarget2H()">🔵 بحث  بآخر 2H</button>
+      <button class="btnBlue" onclick="searchTarget2H()">🔵 بحث بآخر 2H</button>
     </div>
     <div style="font-size:16px;margin:8px 0">🔥 فحص العملات:</div>
     <div class="btn4">
@@ -121,40 +136,28 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
     </div>
     <button class="btnCheap" onclick="searchCheapWasExpensive()">💎</button>
     <button class="btnAbove8" id="btnAbove8" onclick="searchAbove8Once()">💎💎</button>
-    <label style="display:block;margin-top:10px;font-size:13px;color:#aaa">
-      <input type="checkbox" id="autoCheck" style="width:auto">
-      فحص تلقائي قبل التمويل بـ 3 دقائق
-    </label>
+    <label style="display:block;margin-top:10px;font-size:13px;color:#aaa"><input type="checkbox" id="autoCheck" style="width:auto"> فحص تلقائي قبل التمويل بـ 3 دقائق</label>
     <div id="status" style="font-size:13px;color:#FFC300;margin:8px">جاهز 🔥</div>
     <div id="coinTitle" style="font-size:26px;font-weight:bold">GTCUSDT - 4H</div>
     <div class="ballsRow">
-      <div>
-        <div id="dir" style="font-size:30px;color:#22c55e;font-weight:bold">UP</div>
-        <div style="color:#aaa">الاتجاه</div>
-      </div>
+      <div><div id="dir" style="font-size:30px;color:#22c55e;font-weight:bold">UP</div><div style="color:#aaa">الاتجاه</div></div>
       <div id="dirBall" class="ball ballGreen">UP</div>
     </div>
     <div style="font-size:17px;color:#aaa">Funding: <b id="fund" style="color:#fff">...</b> | حجم الشمعة: <b id="candleVol" style="color:#fff">...</b></div>
-    <div class="row2" style="margin-top:10px">
-  <div>
-    <div>
-      <div class="lbl">Target الهدف</div>
-      <div class="val" id="target">...</div>
+    <div class="row2" style="margin-top:12px">
+      <div>
+        <div class="lbl">Target الهدف</div><div class="val" id="target">...</div>
+        <div class="dotsGreen">● ● ●</div>
+        <div id="targetBall" class="ball ballSmall ballGreen" style="margin-top:8px">هدف</div>
+      </div>
+      <div>
+        <div class="lbl">Entry 1</div><div class="val" id="entry">...</div>
+        <div class="dotsYellow">● ● ●</div>
+        <div class="lbl" style="margin-top:8px">Entry 2</div><div class="val" id="entry2">...</div>
+        <div class="dotsYellow">● ● ●</div>
+        <div id="entryBall" class="ball ballSmall ballGreen" style="margin-top:8px">دخول</div>
+      </div>
     </div>
-    <div id="targetBall" class="ball ballSmall ballGreen">هدف</div>
-  </div>
-  <div>
-    <div>
-      <div class="lbl">Entry 1</div>
-      <div class="val" id="entry">...</div>
-    </div>
-    <div>
-      <div class="lbl">Entry 2</div>
-      <div class="val" id="entry2">...</div>
-    </div>
-    <div id="entryBall" class="ball ballSmall ballGreen">دخول</div>
-  </div>
-</div>
     <div class="mcapBox">
       <div style="font-size:17px">💰 القيمة السوقية والسيولة</div>
       <div style="margin-top:8px">القيمة السوقية: <b id="mcap" style="color:#38bdf8">...</b></div>
@@ -169,11 +172,7 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
     <button class="allBtn" id="allBtn" onclick="loadAllCoins()">كل العملات - اضغط للعرض</button>
     <div class="btns" id="allBtns"></div>
     <div id="fundingBox" style="margin-top:12px;font-size:14px;color:#aaa"></div>
-    <div class="contact">
-      <div>: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div>
-      <div>ID: 1011141064</div>
-    </div>
-    <div style="font-size:13px;color:#888"> 2027</div>
+    <div class="contact"><div>: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div><div>ID: 1011141064</div></div>
   </div>
 
   <div class="box" id="resultBox" style="display:none">
@@ -182,7 +181,7 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
   </div>
 
   <div class="box">
-    <div style="font-size:18px"> 24  - شراء / بيع</div>
+    <div style="font-size:18px">24 - شراء / بيع</div>
     <div class="ballsRow"><div id="v1ballSell" class="ball ballRed">50%</div><div class="vs">VS</div><div id="v1ballBuy" class="ball ballGreen">50%</div></div>
     <div>حجم 24H: <b id="v1total">...</b></div>
     <div class="bar"><div id="v1barSell" style="background:#ef4444;width:50%"></div><div id="v1barBuy" style="background:#22c55e;width:50%"></div></div>
@@ -206,82 +205,35 @@ a{color:var(--yellow);font-weight:bold;text-decoration:none}
     <div>فرق الحجم: <b id="vDiffTotal">...</b></div>
     <div>فرق الشراء: <b id="vDiffBuy">...</b></div>
     <div>فرق البيع: <b id="vDiffSell">...</b></div>
-    <div class="contact">
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg>
-    <span>ID: 1011141064</span>
-  </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg>
-    <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a>
-  </div>
-</div>
+    <div class="contact"><div>: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div><div>ID: 1011141064</div></div>
   </div>
 </div>
 
 <div id="expired" class="box" style="display:none;color:red;font-weight:bold">
-  انتهت صلاحية الصفحة
- <div class="contact">
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a0a"/><g fill="#f0b90b"><polygon points="50,8 78,36 64,50 50,36 36,50 22,36"/><polygon points="50,92 22,64 36,50 50,64 64,50 78,64"/><polygon points="14,50 24,40 34,50 24,60"/><polygon points="86,50 76,40 66,50 76,60"/><polygon points="50,40 60,50 50,60 40,50"/></g></svg>
-    <span>ID: 1011141064</span>
-  </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:6px">
-    <svg style="width:20px;height:20px;flex:0 0 20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.9 6.2 5.6 10.9c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.7 1 .9 1.5.4l1.7-1.6 3 2.2c.7.5 1.7.1 1.9-.7l2-10.2c.2-1-.7-1.8-1.2-1.2zM9.8 13.2l7-4.4c.2-.1.4.2.2.3l-5.9 5.3-.3 2.4-1-3.6z"/></svg>
-    <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a>
-  </div>
-</div>
+  انتهى اشتراكك، جدد الاشتراك
+  <div class="contact"><div>: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a></div><div>ID: 1011141064</div></div>
+  <button class="btnBig" onclick="showRenew()">🔄 تجديد الاشتراك</button>
 </div>
 
 <script>
 "use strict";
-const D=document, PASSWORD="JWDJAWAD735133", EXPIRE=new Date("2027-02-01T00:00:00");
-let MODE=4, allShown=false, autoEnabled=false, lastAutoKey="", autoTimer=null;
+const D=document, PASSWORD="JWDJAWAD735133", SUB_SECRET="JWD-DARK-735133-SECRET";
+let MODE=4, allShown=false, autoEnabled=false, lastAutoKey="", autoTimer=null, ownerMode=false, selectedPlan="", selectedAmount="";
 const TOP4=["ADA","AVAX","BTC","DOGE","ETH","GTC","GWEI","LINK","LOBSTER","NEAR","PEPE","RESOLV","SOL","SUI","XRP","ZKP"];
 const TOP8=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","PEPE","TON"];
 const $=id=>D.getElementById(id);
 
-/* ===== أسعار الأساس المحفوظة بالملف - إذا تضاعفت يطلع الاسم بالزر ===== */
 const WATCH_BASE={
-  MELANIAUSDT:0.04188, OGUSDT:1.53, EULUSDT:0.6998, RUNEUSDT:0.4799,
-  GASUSDT:0.879, ALPINEUSDT:0.2105, BERAUSDT:0.06821, BEATUSDT:0.04406,
-  INTWUSDT:4.889, FWDIUSDT:2.556, RAMUSDT:4.617,
-  CSOPSAMSUNG2LUSDT:3.841, RAVEUSDT:0.05653,
-
-  /* ===== الميمية - محفوظة بالملف بتاريخ 2026-12-28 ===== */
-  DOGEUSDT:0.04789,
-  "1000PEPEUSDT":0.00379,
-  "1000SHIBUSDT":0.00311,
-  "1000FLOKIUSDT":0.01504,
-  "1000BONKUSDT":0.00188,
-  WIFUSDT:0.11,
-  POPCATUSDT:0.0230,
-  MEWUSDT:0.000273,
-  BOMEUSDT:0.0004196,
-  TURBOUSDT:0.000442,
-  NEIROUSDT:0.00003858,
-  PNUTUSDT:0.01248,
-  GOATUSDT:0.00992,
-  ACTUSDT:0.00707,
-  MOODENGUSDT:0.02399,
-  BRETTUSDT:0.002611,
-  "1000LUNCUSDT":0.03497,
-  FARTCOINUSDT:0.06721,
-  SPXUSDT:0.2720,
-  TRUMPUSDT:0.735,
-  DOGSUSDT:0.00002138,
-  NOTUSDT:0.000274,
-  HMSTRUSDT:0.0000968
+  MELANIAUSDT:0.04188,OGUSDT:1.53,EULUSDT:0.6998,RUNEUSDT:0.4799,GASUSDT:0.879,
+  ALPINEUSDT:0.2105,BERAUSDT:0.06821,BEATUSDT:0.04406,INTWUSDT:4.889,FWDIUSDT:2.556,
+  RAMUSDT:4.617,CSOPSAMSUNG2LUSDT:3.841,RAVEUSDT:0.05653,
+  DOGEUSDT:0.04789,"1000PEPEUSDT":0.00379,"1000SHIBUSDT":0.00311,"1000FLOKIUSDT":0.01504,
+  "1000BONKUSDT":0.00188,WIFUSDT:0.11,POPCATUSDT:0.0230,MEWUSDT:0.000273,BOMEUSDT:0.0004196,
+  TURBOUSDT:0.000442,NEIROUSDT:0.00003858,PNUTUSDT:0.01248,GOATUSDT:0.00992,ACTUSDT:0.00707,
+  MOODENGUSDT:0.02399,BRETTUSDT:0.002611,"1000LUNCUSDT":0.03497,FARTCOINUSDT:0.06721,
+  SPXUSDT:0.2720,TRUMPUSDT:0.735,DOGSUSDT:0.00002138,NOTUSDT:0.000274,HMSTRUSDT:0.0000968
 };
-
-/* ===== العملات الميمية - إذا تضاعفت يطلع اسمها بنفس الزر ===== */
-const MEME_COINS=[
-  "DOGEUSDT","1000PEPEUSDT","1000SHIBUSDT","1000FLOKIUSDT","1000BONKUSDT",
-  "WIFUSDT","POPCATUSDT","MEWUSDT","BOMEUSDT","TURBOUSDT",
-  "NEIROUSDT","PNUTUSDT","GOATUSDT","ACTUSDT","MOODENGUSDT",
-  "BRETTUSDT","1000LUNCUSDT","FARTCOINUSDT","SPXUSDT",
-  "TRUMPUSDT","MELANIAUSDT","DOGSUSDT","NOTUSDT","HMSTRUSDT"
-];
+const MEME_COINS=["DOGEUSDT","1000PEPEUSDT","1000SHIBUSDT","1000FLOKIUSDT","1000BONKUSDT","WIFUSDT","POPCATUSDT","MEWUSDT","BOMEUSDT","TURBOUSDT","NEIROUSDT","PNUTUSDT","GOATUSDT","ACTUSDT","MOODENGUSDT","BRETTUSDT","1000LUNCUSDT","FARTCOINUSDT","SPXUSDT","TRUMPUSDT","MELANIAUSDT","DOGSUSDT","NOTUSDT","HMSTRUSDT"];
 
 function fmt(v){const n=Number(v);if(!isFinite(n))return"—";if(n<0)return"-"+fmt(-n);
   if(n>=1e9)return(n/1e9).toFixed(2)+"B";if(n>=1e6)return(n/1e6).toFixed(2)+"M";
@@ -296,77 +248,163 @@ async function fetchJSON(path){
     if(d&&!Array.isArray(d)&&d.code)continue;return d;}catch(e){}}
   throw new Error("fetch failed");
 }
-
 function roundUp5(x){
-  if(!(x>0)) return x;
-  const step = 5 * Math.pow(10, Math.floor(Math.log10(x)) - 3);
-  return Math.ceil((x / step) - 1e-9) * step;
+  if(!(x>0))return x;
+  const step=5*Math.pow(10,Math.floor(Math.log10(x))-3);
+  return Math.ceil((x/step)-1e-9)*step;
 }
-
-function calcTarget(open, high, low, close, fundingRate){
-  let target, direction, entry, entry2;
-
-  // الدخول الأول زي ما كان بالكود
-  entry = open;
-
-  if(close >= open){
-    // خضراء
-    target = (open + (close - low)) * (1 - fundingRate);
-    direction = "UP";
-    // الدخول رقم اثنين
-    entry2 = open - (high - open);
-  } else {
-    // حمراء
-    target = (open - (high - close)) * (1 + fundingRate);
-    direction = "DOWN";
-    // الدخول رقم اثنين
-    entry2 = open + (open - low);
-  }
-
-  // وضع 4H بس: نكمل كسور الدخول رقم اثنين لفوق لأقرب 5
-  // 0.01863 تصير 0.01865
-  // 0.01867 تصير 0.01870
-  if(typeof MODE !== "undefined" && MODE === 4){
-    entry2 = roundUp5(entry2);
-  } else {
-    entry2 = open;
-  }
-
-  return {
-    entry: entry,
-    entry2: entry2,
-    target: target,
-    direction: direction,
-    pct: ((target - entry) / entry) * 100
-  };
+function calcTarget(open,high,low,close,fundingRate){
+  let target,direction,entry=open,entry2;
+  if(close>=open){target=(open+(close-low))*(1-fundingRate);direction="UP";entry2=open-(high-open);}
+  else{target=(open-(high-close))*(1+fundingRate);direction="DOWN";entry2=open+(open-low);}
+  entry2=(MODE===4)?roundUp5(entry2):open;
+  return{entry,entry2,target,direction,pct:((target-entry)/entry)*100};
 }
-
 function candleSVG(open,high,low,close){
-  const H=54,W=22,range=(high-low)||1;
-  const y=p=>2+((high-p)/range)*(H-4);
-  const up=close>=open,col=up?"#22c55e":"#ef4444";
-  const bodyTop=y(Math.max(open,close));
-  const bodyBot=y(Math.min(open,close));
-  const bodyH=Math.max(2,bodyBot-bodyTop);
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle;margin:0 4px">`+
-    `<line x1="${W/2}" y1="${y(high)}" x2="${W/2}" y2="${y(low)}" stroke="${col}" stroke-width="2"/>`+
-    `<rect x="3" y="${bodyTop}" width="${W-6}" height="${bodyH}" fill="${col}" rx="1"/>`+
-    `</svg>`;
+  const H=54,W=22,range=(high-low)||1,y=p=>2+((high-p)/range)*(H-4);
+  const col=close>=open?"#22c55e":"#ef4444";
+  const bodyTop=y(Math.max(open,close)),bodyH=Math.max(2,y(Math.min(open,close))-bodyTop);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle;margin:0 4px"><line x1="${W/2}" y1="${y(high)}" x2="${W/2}" y2="${y(low)}" stroke="${col}" stroke-width="2"/><rect x="3" y="${bodyTop}" width="${W-6}" height="${bodyH}" fill="${col}" rx="1"/></svg>`;
 }
 
-function login(){
-  if(Date.now()>EXPIRE){$("loginBox").style.display="none";$("expired").style.display="block";return;}
-  if($("pass").value.trim().toUpperCase()===PASSWORD){
-    $("loginBox").style.display="none";$("main").style.display="block";
-    makeTopButtons();showNextFunding();loadAll();checkDoubledAbove8();
-  }else $("loginMsg").innerHTML='Wrong Password<br><br><div style="font-size:14px;line-height:1.6">: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a><br>ID: 1011141064</div>';
+/* ===== الاشتراك + قفل الجهاز + التجديد ===== */
+function subHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36).toUpperCase();}
+function getDeviceId(){
+  let id="";try{id=localStorage.getItem("jwdDeviceId")||"";}catch(e){}
+  if(!id){id="JWD-DEV-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    try{localStorage.setItem("jwdDeviceId",id);}catch(e){}}
+  return id;
 }
+function planDays(p){return p==="D"?1:p==="W"?7:30;}
+function planName(p){return p==="D"?"📅 اشتراك يومي 1.5$":p==="W"?"📅 اشتراك أسبوعي 5$":"📅 اشتراك شهري 15$";}
+function makeSubCode(plan,deviceId){
+  const exp=Math.floor((Date.now()+planDays(plan)*864e5)/864e5);
+  const rand=Math.random().toString(36).slice(2,6).toUpperCase();
+  const body=plan+exp.toString(36).toUpperCase()+rand;
+  const check=subHash(body+SUB_SECRET+deviceId.trim().toUpperCase()).slice(0,4);
+  return "JWD-"+plan+"-"+body.slice(1)+"-"+check;
+}
+function checkSubCode(code){
+  code=(code||"").trim().toUpperCase();
+  const m=code.match(/^JWD-([DWM])-([0-9A-Z]+)-([0-9A-Z]{4})$/);
+  if(!m)return null;
+  const plan=m[1],rest=m[2],check=m[3];
+  if(rest.length<6)return null;
+  if(subHash(plan+rest+SUB_SECRET+getDeviceId()).slice(0,4)!==check)return null;
+  const expire=parseInt(rest.slice(0,-4),36)*864e5;
+  if(!expire||Date.now()>expire)return{expired:true,plan,expire};
+  return{plan,expire,left:Math.ceil((expire-Date.now())/864e5)};
+}
+/* التجديد ينضاف فوق باقي الأيام، ونفس الكود ما يشتغل مرتين */
+function applySubCode(code){
+  const info=checkSubCode(code);
+  if(!info||info.expired)return info;
+  let used=[];
+  try{used=JSON.parse(localStorage.getItem("jwdUsedCodes")||"[]");}catch(e){}
+  if(used.includes(code))return{used:true};
+  let oldExpire=0;
+  try{oldExpire=+localStorage.getItem("jwdSubExpire")||0;}catch(e){}
+  const expire=Math.max(Date.now(),oldExpire)+planDays(info.plan)*864e5;
+  used.push(code);
+  try{
+    localStorage.setItem("jwdUsedCodes",JSON.stringify(used));
+    localStorage.setItem("jwdSubExpire",String(expire));
+    localStorage.setItem("jwdSubCode",code);
+    localStorage.setItem("jwdSubPlan",info.plan);
+  }catch(e){}
+  return{plan:info.plan,expire:expire,left:Math.ceil((expire-Date.now())/864e5)};
+}
+function savedSub(){
+  let expire=0,plan="";
+  try{expire=+localStorage.getItem("jwdSubExpire")||0;plan=localStorage.getItem("jwdSubPlan")||"";}catch(e){}
+  return{expire,plan,left:expire?Math.ceil((expire-Date.now())/864e5):0};
+}
+function openMain(info){
+  $("loginBox").style.display="none";$("expired").style.display="none";$("main").style.display="block";
+  if(info)$("subInfo").textContent=planName(info.plan)+" - باقي "+info.left+" يوم - ينتهي "+new Date(info.expire).toLocaleDateString();
+  makeTopButtons();showNextFunding();loadAll();checkDoubledAbove8();
+}
+/* زر تجديد الاشتراك داخل البوت */
+function showRenew(){
+  $("main").style.display="none";$("expired").style.display="none";$("loginBox").style.display="block";
+  $("pass").value="";
+  const s=savedSub();
+  $("backBtn").style.display=(s.expire&&Date.now()<s.expire)?"block":"none";
+  $("loginMsg").innerHTML=(s.expire&&Date.now()<s.expire)
+    ?'<span style="color:#22c55e">🔄 باقي لك '+s.left+' يوم، اختر خطة التجديد واطلبها، أو حط كود التجديد فوق وبيتنضاف فوق باقي أيامك</span>'
+    :'<span style="color:#ffc300">🔄 اختر خطة واطلب الاشتراك، أو حط كود التفعيل فوق</span>';
+  window.scrollTo(0,0);
+}
+function backToBot(){
+  const s=savedSub();
+  if(s.expire&&Date.now()<s.expire)openMain(s);
+}
+function login(){
+  const p=$("pass").value.trim().toUpperCase();
+  if(ownerMode){openMain(null);return;}
+  if(p===PASSWORD){
+    ownerMode=true;$("adminBox").style.display="block";$("pass").value="";
+    $("loginMsg").innerHTML='<span style="color:#22c55e">👑 وضع المالك: حط رقم جهاز المشترك اللي وصلك بالطلب وولّد له كود، أو اضغط تفعيل مرة ثانية للدخول</span>';
+    return;
+  }
+  const info=applySubCode(p);
+  if(info&&info.used){$("loginMsg").innerHTML="ذا الكود مستخدم من قبل، اطلب كود جديد للتجديد 🔒";return;}
+  if(info&&!info.expired){openMain(info);return;}
+  if(info&&info.expired){$("loginMsg").innerHTML="ذا الكود منتهي، اطلب كود تجديد جديد 🔄";return;}
+  $("loginMsg").innerHTML='الكود غلط أو مربوط بجهاز ثاني 🔒<br>يومي 1.5$ / أسبوعي 5$ / شهري 15$<br><br>: <a href="https://t.me/JWDDARKTRADER" target="_blank">@JWDDARKTRADER</a><br>ID: 1011141064';
+}
+function genCode(plan){
+  const dev=$("devIdInput").value.trim().toUpperCase();
+  if(!dev){$("loginMsg").innerHTML="حط رقم جهاز المشترك اللي وصلك بالطلب أول 🔒";return;}
+  $("genCode").value=makeSubCode(plan,dev);
+  $("loginMsg").innerHTML='<span style="color:#22c55e">✅ كود '+(plan==="D"?"يومي 1.5$":plan==="W"?"أسبوعي 5$":"شهري 15$")+' مربوط بجهازه، انسخه وارسله له</span>';
+}
+function copyGenCode(){const v=$("genCode").value;if(v&&navigator.clipboard)navigator.clipboard.writeText(v);}
+
+/* ===== صندوق الدفع + طلب الاشتراك بالتلجرام ===== */
+function copyBinanceId(){
+  const id="1011141064",btn=$("copyIdBtn");
+  function done(){btn.textContent="✅ تم النسخ";setTimeout(()=>btn.textContent="📋 نسخ",1500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(done).catch(()=>fallbackCopy());
+  }else fallbackCopy();
+  function fallbackCopy(){
+    const t=D.createElement("textarea");t.value=id;D.body.appendChild(t);
+    t.select();try{D.execCommand("copy");done();}catch(e){}t.remove();
+  }
+}
+function pickPlan(btn){
+  selectedPlan=btn.dataset.plan;
+  selectedAmount=btn.dataset.amount;
+  document.querySelectorAll(".planBtn").forEach(b=>{b.style.background="#222";b.style.color="#fff";});
+  btn.style.background="#ffc300";btn.style.color="#000";
+  $("payAmount").textContent=selectedAmount+" USDT";
+}
+function sendSub(){
+  const tg=$("tgId").value.trim();
+  if(!tg){$("loginMsg").innerHTML="اكتب آيدي التلجرام حقك أول";return;}
+  if(!selectedPlan){$("loginMsg").innerHTML="اختر الخطة أول: يومي / أسبوعي / شهري";return;}
+  const verify="JWD-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  try{localStorage.setItem("jwdVerify",verify);}catch(e){}
+  const s=savedSub();
+  const msg="📩 طلب اشتراك JWD_DARK-TRADER\n"+
+    "👤 آيدي التلجرام: "+tg+"\n"+
+    "📦 الخطة: "+selectedPlan+"\n"+
+    "💳 الدفع: "+selectedAmount+" USDT على بينانس ID: 1011141064\n"+
+    "📸 صورة الدفع: مرفقة مع الرسالة\n"+
+    ((s.expire&&Date.now()<s.expire)?"🔄 تجديد - باقي له "+s.left+" يوم\n":"🆕 اشتراك جديد\n")+
+    "📱 رقم الجهاز: "+getDeviceId()+"\n"+
+    "🔐 كود التأكيد: "+verify+"\n"+
+    "دفعت وصوّرت شاشة الدفع، فعّل لي الاشتراك على جهازي 🔒";
+  $("loginMsg").innerHTML='<span style="color:#22c55e">كود التأكيد حقك: <b>'+verify+'</b><br>بيفتح التلجرام، ارفق صورة الدفع واضغط إرسال 📸📨</span>';
+  window.open("https://t.me/JWDDARKTRADER?text="+encodeURIComponent(msg),"_blank");
+}
+
 function setMode(m){MODE=m;$("b4").classList.toggle("active",m===4);$("b8").classList.toggle("active",m===8);
   allShown=false;$("allBtns").innerHTML="";$("allBtn").textContent="كل العملات - اضغط للعرض";
   makeTopButtons();showNextFunding();if($("sym").value.trim())loadAll();}
 function getSym(){let s=$("sym").value.trim().toUpperCase();if(s.includes("龙虾"))s="LOBSTER";
   if(!s)s="GTC";if(!s.endsWith("USDT"))s+="USDT";return s;}
-
 function makeTopButtons(){
   $("topBtns").innerHTML="";
   (MODE===4?TOP4:TOP8).slice().sort().forEach(c=>{
@@ -381,8 +419,7 @@ async function loadAllCoins(){
   $("allBtns").textContent="جارٍ التحميل...";
   try{
     const info=await fetchJSON("/fapi/v1/fundingInfo");
-    const coins=info.filter(i=>Number(i.fundingIntervalHours)===MODE)
-      .map(i=>i.symbol.replace(/USDT$/,"")).sort();
+    const coins=info.filter(i=>Number(i.fundingIntervalHours)===MODE).map(i=>i.symbol.replace(/USDT$/,"")).sort();
     $("allBtns").innerHTML='<div style="width:100%;font-size:13px;color:#aaa">عدد عملات '+MODE+'H: '+coins.length+'</div>';
     coins.forEach(c=>{const b=D.createElement("button");b.className="coinBtn";b.textContent=c;
       b.onclick=()=>{$("sym").value=c;loadAll();window.scrollTo({top:0,behavior:"smooth"});};
@@ -390,7 +427,6 @@ async function loadAllCoins(){
     $("allBtn").textContent="إخفاء العملات";allShown=true;
   }catch(e){$("allBtns").textContent="تعذر تحميل العملات";}
 }
-
 function nextFundingDate(){
   const hours=MODE===4?[0,4,8,12,16,20]:[0,8,16],now=new Date();
   for(const h of hours){const c=new Date(now);c.setUTCHours(h,0,0,0);if(c>now)return c;}
@@ -408,7 +444,6 @@ function showNextFunding(){
   }
 }
 setInterval(()=>{if($("main").style.display==="block")showNextFunding();},1000);
-
 function setBall(id,pct){const el=$(id),p=Math.max(0,Math.min(100,pct||0));
   el.textContent=Math.round(p)+"%";const s=48+p/100*28;el.style.width=s+"px";el.style.height=s+"px";}
 
@@ -421,22 +456,15 @@ async function loadMarket(symbol){
     const t=await fetchJSON("/fapi/v1/ticker/24hr?symbol="+symbol);
     const liq=+t.quoteVolume;
     $("liquidity").textContent=fmt(liq)+" USDT";
-    const pct=Math.max(3,Math.min(100,(Math.log10(Math.max(liq,1))-5)/4*100));
-    $("liqFill").style.width=pct+"%";
-    $("liqState").textContent=
-      liq>=500e6?"سيولة قوية جدًا 🔥":
-      liq>=100e6?"سيولة قوية 🟢":
-      liq>=20e6?"سيولة متوسطة 🟡":
-      liq>=5e6?"سيولة ضعيفة 🟠":"سيولة ضعيفة جدًا 🔴";
-    $("liqState").style.color=
-      liq>=100e6?"#22c55e":liq>=20e6?"#facc15":liq>=5e6?"#fb923c":"#ef4444";
+    $("liqFill").style.width=Math.max(3,Math.min(100,(Math.log10(Math.max(liq,1))-5)/4*100))+"%";
+    $("liqState").textContent=liq>=500e6?"سيولة قوية جدًا 🔥":liq>=100e6?"سيولة قوية 🟢":liq>=20e6?"سيولة متوسطة 🟡":liq>=5e6?"سيولة ضعيفة 🟠":"سيولة ضعيفة جدًا 🔴";
+    $("liqState").style.color=liq>=100e6?"#22c55e":liq>=20e6?"#facc15":liq>=5e6?"#fb923c":"#ef4444";
   }catch(e){$("liquidity").textContent="—";$("liqState").textContent="—";}
   try{
     const s=await (await fetch("https://api.coingecko.com/api/v3/search?query="+coin)).json();
     const hit=(s.coins||[]).find(c=>c.symbol.toUpperCase()===coin)||(s.coins||[])[0];
     if(!hit)throw 0;
-    const d=await (await fetch("https://api.coingecko.com/api/v3/coins/"+hit.id+
-      "?localization=false&tickers=false&community_data=false&developer_data=false")).json();
+    const d=await (await fetch("https://api.coingecko.com/api/v3/coins/"+hit.id+"?localization=false&tickers=false&community_data=false&developer_data=false")).json();
     const mc=d.market_data&&d.market_data.market_cap?d.market_data.market_cap.usd:null;
     $("mcap").textContent=mc?fmt(mc)+" $":"—";
     $("mcapRank").textContent=d.market_cap_rank?"#"+d.market_cap_rank:"—";
@@ -444,7 +472,6 @@ async function loadMarket(symbol){
     $("supply").textContent=sup?fmt(sup)+" "+coin:"—";
   }catch(e){$("mcap").textContent="—";$("mcapRank").textContent="—";$("supply").textContent="—";}
 }
-
 async function loadVol48(symbol){
   const coin=symbol.replace(/USDT$/,"");
   const k=await fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval=1h&limit=48");
@@ -464,7 +491,6 @@ async function loadVol48(symbol){
   $("vDiffBuy").textContent=fmt(recent.bc-prev.bc)+" "+coin+" / "+fmt(recent.bq-prev.bq)+" USDT";
   $("vDiffSell").textContent=fmt(recent.sc-prev.sc)+" "+coin+" / "+fmt(recent.sq-prev.sq)+" USDT";
 }
-
 async function loadAll(){
   const symbol=getSym(),coin=symbol.replace(/USDT$/,"");
   setStatus("جاري البحث عن "+symbol+" ... 🔍");
@@ -477,8 +503,7 @@ async function loadAll(){
     $("coinTitle").textContent=symbol+" - "+MODE+"H";
     loadMarket(symbol);
     await loadVol48(symbol);
-    const interval=MODE===4?"2h":"4h";
-    const klines=await fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval="+interval+"&limit=30");
+    const klines=await fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval="+(MODE===4?"2h":"4h")+"&limit=30");
     const c=klines[klines.length-2];
     const open=+c[1],high=+c[2],low=+c[3],close=+c[4],vol=+c[5];
     const premium=await fetchJSON("/fapi/v1/premiumIndex?symbol="+symbol);
@@ -498,7 +523,6 @@ async function loadAll(){
     setStatus("تم البحث بنجاح ✅🔥");
   }catch(e){setStatus("خطأ - افتح من Chrome وشغل VPN");}
 }
-
 function drawChart(klines,entry,target,direction){
   const cv=$("chart"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
   x.clearRect(0,0,W,H);x.fillStyle="#000";x.fillRect(0,0,W,H);
@@ -518,26 +542,21 @@ function drawChart(klines,entry,target,direction){
   x.strokeStyle=tc;x.beginPath();x.moveTo(0,y(target));x.lineTo(W,y(target));x.stroke();
   x.fillStyle=tc;x.fillText("الهدف "+target.toPrecision(6)+" "+direction,5,y(target)-5);
 }
-
 async function calcOne(symbol,fundingHours){
   try{
-    const interval=fundingHours===4?"2h":"4h";
     const [klines,premium]=await Promise.all([
-      fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval="+interval+"&limit=2"),
+      fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval="+(fundingHours===4?"2h":"4h")+"&limit=2"),
       fetchJSON("/fapi/v1/premiumIndex?symbol="+symbol)]);
     const c=klines[klines.length-1];
     const open=+c[1],high=+c[2],low=+c[3],close=+c[4];
     const fundingRate=Number(premium.lastFundingRate);
     const r=calcTarget(open,high,low,close,fundingRate);
-    return{symbol,fundingHours,fundingRate,...r,absPct:Math.abs(r.pct),
-      candle:candleSVG(open,high,low,close)};
+    return{symbol,fundingHours,fundingRate,...r,absPct:Math.abs(r.pct),candle:candleSVG(open,high,low,close)};
   }catch(e){return null;}
 }
-
 async function searchTarget2H(){
   const symbol=getSym(),coin=symbol.replace(/USDT$/,"");
-  showResult("🔵   2H","... انتظر 🔍");
-  setStatus("آخر 2H 🔵");
+  showResult("🔵 بحث الهدف بآخر 2H","... انتظر 🔍");setStatus("آخر 2H 🔵");
   try{
     const [klines,premium]=await Promise.all([
       fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval=2h&limit=2"),
@@ -548,27 +567,18 @@ async function searchTarget2H(){
     const r=calcTarget(open,high,low,close,fundingRate);
     $("resultList").innerHTML="";
     const d=D.createElement("div");d.className="fbox";
-    d.innerHTML="🔵 <b>"+(r.direction==="UP"?"🟢":"🔴")+" "+coin+"</b> - "+
-      r.direction+" "+r.pct.toFixed(2)+"% - آخر 2H<br>"+
-      "Funding: <b>"+(fundingRate*100).toFixed(4)+"%</b> | Entry: <b>"+
-      r.entry.toPrecision(6)+"</b><br>🎯 Target: "+
-      "<b style='color:#facc15;font-size:20px'>"+r.target.toPrecision(6)+"</b> "+
-      candleSVG(open,high,low,close);
-    $("resultList").appendChild(d);
-    setStatus(" آخر 2H ✅");
+    d.innerHTML="🔵 <b>"+(r.direction==="UP"?"🟢":"🔴")+" "+coin+"</b> - "+r.direction+" "+r.pct.toFixed(2)+"% - آخر 2H<br>Funding: <b>"+(fundingRate*100).toFixed(4)+"%</b> | Entry: <b>"+r.entry.toPrecision(6)+"</b><br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toPrecision(6)+"</b> "+candleSVG(open,high,low,close);
+    $("resultList").appendChild(d);setStatus("تم بحث هدف آخر 2H ✅");
   }catch(e){showResult("🔵 بحث الهدف بآخر 2H","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 async function search5(){
-  showResult("🔥 +5% / -5% -","جاري البحث... انتظر 🔍");
-  setStatus("جاري بحث 5% 🔥");
+  showResult("🔥 +5% / -5%","جاري البحث... انتظر 🔍");setStatus("جاري بحث 5% 🔥");
   try{
     const info=await fetchJSON("/fapi/v1/fundingInfo");
     const eligible=info.filter(i=>[4,8].includes(Number(i.fundingIntervalHours)));
     const found=[];
     for(let i=0;i<eligible.length;i+=8){
-      const batch=await Promise.all(eligible.slice(i,i+8)
-        .map(it=>calcOne(it.symbol,Number(it.fundingIntervalHours))));
+      const batch=await Promise.all(eligible.slice(i,i+8).map(it=>calcOne(it.symbol,Number(it.fundingIntervalHours))));
       batch.forEach(r=>{if(r&&r.absPct>=5)found.push(r);});
     }
     found.sort((a,b)=>b.absPct-a.absPct);
@@ -576,12 +586,7 @@ async function search5(){
     $("resultList").innerHTML="";
     found.forEach(r=>{
       const d=D.createElement("div");d.className="fbox";
-      d.innerHTML="<b>"+(r.direction==="UP"?"🟢":"🔴")+" "+r.symbol.replace(/USDT$/,"")+
-        " 🔥</b> - "+r.fundingHours+"H - "+r.direction+" "+r.pct.toFixed(2)+"%<br>"+
-        "Entry: <b>"+r.entry.toPrecision(6)+"</b><br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+
-        r.target.toPrecision(6)+"</b> "+r.candle+"<br>"+
-        "<span style='font-size:13px;color:#aaa'>التمويل: "+
-        (r.fundingRate*100).toFixed(4)+"%</span>";
+      d.innerHTML="<b>"+(r.direction==="UP"?"🟢":"🔴")+" "+r.symbol.replace(/USDT$/,"")+" 🔥</b> - "+r.fundingHours+"H - "+r.direction+" "+r.pct.toFixed(2)+"%<br>Entry: <b>"+r.entry.toPrecision(6)+"</b><br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toPrecision(6)+"</b> "+r.candle+"<br><span style='font-size:13px;color:#aaa'>التمويل: "+(r.fundingRate*100).toFixed(4)+"%</span>";
       d.onclick=()=>pickCoin(r.symbol,r.fundingHours);
       $("resultList").appendChild(d);
     });
@@ -589,35 +594,28 @@ async function search5(){
     setStatus("تم بحث 5% ✅");
   }catch(e){showResult("🔥 +5% / -5%","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 async function searchBeforeFunding(){
-  showResult("⏰","جاري البحث... انتظر");
+  showResult("⏰  التمويل","جاري البحث... انتظر");
   try{
-    const [info,premiums]=await Promise.all([
-      fetchJSON("/fapi/v1/fundingInfo"),fetchJSON("/fapi/v1/premiumIndex")]);
+    const [info,premiums]=await Promise.all([fetchJSON("/fapi/v1/fundingInfo"),fetchJSON("/fapi/v1/premiumIndex")]);
     const hours={};info.forEach(i=>hours[i.symbol]=Number(i.fundingIntervalHours));
     const now=Date.now();
     const upcoming=premiums.filter(p=>p.symbol.endsWith("USDT")&&hours[p.symbol])
-      .map(p=>({sym:p.symbol,rate:Number(p.lastFundingRate),
-        diff:Math.round((Number(p.nextFundingTime)-now)/60000)}))
+      .map(p=>({sym:p.symbol,rate:Number(p.lastFundingRate),diff:Math.round((Number(p.nextFundingTime)-now)/60000)}))
       .filter(p=>p.diff>=0&&p.diff<=120)
       .sort((a,b)=>Math.abs(b.rate)-Math.abs(a.rate)).slice(0,8);
-    if(!upcoming.length){showResult("⏰ قبل التمويل","ما قريب");return;}
+    if(!upcoming.length){showResult("⏰ قبل التمويل","ما فيه تمويل قريب");return;}
     $("resultList").innerHTML="";
     for(const it of upcoming){
       const r=await calcOne(it.sym,hours[it.sym]);if(!r)continue;
       const d=D.createElement("div");d.className="fbox";
-      d.innerHTML="⏰ <b>"+(r.direction==="UP"?"🟢":"🔴")+" "+it.sym.replace(/USDT$/,"")+"</b> - "+
-        r.direction+" - باقي "+it.diff+" دقيقة<br>Funding: <b>"+(it.rate*100).toFixed(4)+
-        "%</b> | Entry: <b>"+r.entry.toPrecision(6)+"</b><br>🎯 Target: "+
-        "<b style='color:#facc15;font-size:20px'>"+r.target.toPrecision(6)+"</b> "+r.candle;
+      d.innerHTML="⏰ <b>"+(r.direction==="UP"?"🟢":"🔴")+" "+it.sym.replace(/USDT$/,"")+"</b> - "+r.direction+" - باقي "+it.diff+" دقيقة<br>Funding: <b>"+(it.rate*100).toFixed(4)+"%</b> | Entry: <b>"+r.entry.toPrecision(6)+"</b><br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toPrecision(6)+"</b> "+r.candle;
       d.onclick=()=>pickCoin(it.sym,hours[it.sym]);
       $("resultList").appendChild(d);
     }
-    setStatus("تم البحث قبل  ✅");
+    setStatus("تم البحث قبل التمويل ✅");
   }catch(e){showResult("⏰ قبل التمويل","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 async function checkDormant(symbol,price){
   const k=await fetchJSON("/fapi/v1/klines?symbol="+symbol+"&interval=1h&limit=48");
   if(k.length<48)return null;
@@ -627,80 +625,61 @@ async function checkDormant(symbol,price){
   const start=+l[0][1],end=+l[11][4],rise=(end-start)/start*100;
   if(rise<1.5||rise>30)return null;
   const green=l.filter(r=>+r[4]>=+r[1]).length;if(green<6)return null;
-  return{sym:symbol,range,rise,green,price:end,low:lo,target:end*1.10,
-    tag:price<0.01?"💎":"ا🐶",priceNum:price};
+  return{sym:symbol,range,rise,green,price:end,low:lo,target:end*1.10,tag:price<0.01?"💎":"🐶",priceNum:price};
 }
 async function searchDormant(){
-  showResult("😴  💎","... 😴");
+  showResult("😴 خاملة 💎","... 😴");
   try{
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const el=tickers.filter(t=>t.symbol.endsWith("USDT")&&+t.quoteVolume>800000);
     const c001=el.filter(t=>+t.lastPrice<0.01).sort((a,b)=>b.quoteVolume-a.quoteVolume);
     const c01=el.filter(t=>+t.lastPrice>=0.01&&+t.lastPrice<0.1).sort((a,b)=>b.quoteVolume-a.quoteVolume);
     const found=[];
-    for(const t of c001.slice(0,35)){try{const r=await checkDormant(t.symbol,+t.lastPrice);
-      if(r)found.push(r);}catch(e){}if(found.length>=8)break;}
-    if(found.length<8)for(const t of c01.slice(0,35)){
-      try{const r=await checkDormant(t.symbol,+t.lastPrice);if(r)found.push(r);}catch(e){}
-      if(found.length>=12)break;}
+    for(const t of c001.slice(0,35)){try{const r=await checkDormant(t.symbol,+t.lastPrice);if(r)found.push(r);}catch(e){}if(found.length>=8)break;}
+    if(found.length<8)for(const t of c01.slice(0,35)){try{const r=await checkDormant(t.symbol,+t.lastPrice);if(r)found.push(r);}catch(e){}if(found.length>=12)break;}
     found.sort((a,b)=>a.priceNum-b.priceNum);
-    if(!found.length){showResult("😴 "," ");return;}
+    if(!found.length){showResult("😴 خاملة","ما لقيت");return;}
     $("resultList").innerHTML="";
     found.slice(0,12).forEach(r=>{
       const d=D.createElement("div");d.className="dbox";
-      d.innerHTML="<b>🟢 "+r.sym.replace(/USDT$/,"")+" - "+r.tag+"</b> - صاعدة +"+r.rise.toFixed(2)+
-        "%<br>تذبذب 36 ساعة: "+r.range.toFixed(2)+"% | شموع خضراء: "+r.green+
-        "/12<br>السعر: <b>"+r.price.toFixed(6)+"</b> | قاع : "+r.low.toFixed(6)+
-        "<br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toFixed(6)+"</b>";
+      d.innerHTML="<b>🟢 "+r.sym.replace(/USDT$/,"")+" - "+r.tag+"</b> - صاعدة +"+r.rise.toFixed(2)+"%<br>تذبذب 36 ساعة: "+r.range.toFixed(2)+"% | شموع خضراء: "+r.green+"/12<br>السعر: <b>"+r.price.toFixed(6)+"</b> | قاع: "+r.low.toFixed(6)+"<br>🎯 Target: <b style='color:#facc15;font-size:20px'>"+r.target.toFixed(6)+"</b>";
       d.onclick=()=>pickCoin(r.sym);
       $("resultList").appendChild(d);
     });
-    setStatus("تم  ✅");
-  }catch(e){showResult("😴 ","خطأ - افتح من Chrome وشغل VPN");}
+    setStatus("تم ✅");
+  }catch(e){showResult("😴 خاملة","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 async function checkWasExpensive(t,level){
   try{
     const k=await fetchJSON("/fapi/v1/klines?symbol="+t.symbol+"&interval=1d&limit=1500");
     if(!k.length)return null;
     let ath=0,athTime=0,daysAbove=0,timesAbove=0,wasAbove=false;
-    k.forEach(r=>{
-      const high=+r[2];
+    k.forEach(r=>{const high=+r[2];
       if(high>ath){ath=high;athTime=+r[0];}
       const above=high>level;
       if(above){daysAbove++;if(!wasAbove)timesAbove++;}
-      wasAbove=above;
-    });
+      wasAbove=above;});
     if(ath<=level)return null;
-    let timesAth=0,wasNearAth=false;
-    k.forEach(r=>{
-      const near=+r[2]>=ath*0.95;
-      if(near&&!wasNearAth)timesAth++;
-      wasNearAth=near;
-    });
+    let timesAth=0,wasNear=false;
+    k.forEach(r=>{const near=+r[2]>=ath*0.95;if(near&&!wasNear)timesAth++;wasNear=near;});
     const price=+t.lastPrice;
-    return{sym:t.symbol,price,ath,athDate:new Date(athTime),
-      drop:(1-price/ath)*100,timesAbove,daysAbove,timesAth,
-      change:+t.priceChangePercent,vol:+t.quoteVolume};
+    return{sym:t.symbol,price,ath,athDate:new Date(athTime),drop:(1-price/ath)*100,
+      timesAbove,daysAbove,timesAth,change:+t.priceChangePercent,vol:+t.quoteVolume};
   }catch(e){return null;}
 }
 function cheapBox(r,level){
   const d=D.createElement("div");d.className="cbox";
   d.innerHTML="<b>💎 "+r.sym.replace(/USDT$/,"")+"</b> - نازلة "+r.drop.toFixed(1)+"% من القمة<br>"+
     "السعر الآن: <b style='color:#38bdf8;font-size:20px'>"+r.price.toPrecision(6)+"$</b><br>"+
-    "أعلى سعر وصلته: <b style='color:#facc15'>"+r.ath.toPrecision(6)+"$</b> بتاريخ "+
-    r.athDate.toLocaleDateString()+"<br>"+
-    "وصلت فوق "+level+"$: <b style='color:#22c55e'>"+r.timesAbove+" مرة</b>"+
-    " | بقى فوقها: <b>"+r.daysAbove+" يوم</b><br>"+
+    "أعلى سعر وصلته: <b style='color:#facc15'>"+r.ath.toPrecision(6)+"$</b> بتاريخ "+r.athDate.toLocaleDateString()+"<br>"+
+    "وصلت فوق "+level+"$: <b style='color:#22c55e'>"+r.timesAbove+" مرة</b> | بقى فوقها: <b>"+r.daysAbove+" يوم</b><br>"+
     "وصلت قرب أعلى سعر: <b style='color:#facc15'>"+r.timesAth+" مرة</b><br>"+
-    "<span style='font-size:13px;color:#aaa'>تغير 24 ساعة: "+r.change.toFixed(2)+
-    "% | حجم 24 ساعة: "+fmt(r.vol)+" USDT</span>";
+    "<span style='font-size:13px;color:#aaa'>تغير 24 ساعة: "+r.change.toFixed(2)+"% | حجم 24 ساعة: "+fmt(r.vol)+" USDT</span>";
   d.onclick=()=>pickCoin(r.sym);
   return d;
 }
 async function searchCheapWasExpensive(){
-  showResult("💎","جاري فحص تاريخ العملات... انتظر 💎");
-  setStatus(" 💎");
+  showResult("💎 كانت فوق 10$","جاري فحص تاريخ العملات... انتظر 💎");setStatus("💎");
   try{
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const cheap=tickers.filter(t=>t.symbol.endsWith("USDT")&&+t.lastPrice>0&&+t.lastPrice<=5&&+t.quoteVolume>300000)
@@ -709,19 +688,16 @@ async function searchCheapWasExpensive(){
     for(let i=0;i<cheap.length;i+=8){
       const batch=await Promise.all(cheap.slice(i,i+8).map(t=>checkWasExpensive(t,10)));
       batch.forEach(r=>{if(r)found.push(r);});
-      showResult("💎",
-        "جاري الفحص... "+Math.min(i+8,cheap.length)+" / "+cheap.length+" - وجدت "+found.length);
+      showResult("💎","جاري الفحص... "+Math.min(i+8,cheap.length)+" / "+cheap.length+" - وجدت "+found.length);
     }
     found.sort((a,b)=>b.drop-a.drop);
     if(!found.length){showResult("💎","ما لقيت عملات مطابقة");return;}
     $("resultList").innerHTML="";
     found.forEach(r=>$("resultList").appendChild(cheapBox(r,10)));
-    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة ك";
-    setStatus("تم فحص✅");
-  }catch(e){showResult("💎 ","خطأ - افتح من Chrome وشغل VPN");}
+    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة";
+    setStatus("تم الفحص ✅");
+  }catch(e){showResult("💎","خطأ - افتح من Chrome وشغل VPN");}
 }
-
-/* ===== وصلت فوق 8$ مرة بس + الميمية + تنبيه الضعف في الزر ===== */
 function getAbove8Base(){
   let stored={};
   try{stored=JSON.parse(localStorage.getItem("jwdAbove8Base")||"{}");}catch(e){}
@@ -737,24 +713,16 @@ async function checkDoubledAbove8(){
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const prices={};tickers.forEach(t=>prices[t.symbol]=+t.lastPrice);
     const base=getAbove8Base();
-    const syms=Object.keys(base);
-    const doubled=syms.filter(s=>prices[s]&&base[s]>0&&prices[s]>=base[s]*2)
+    const doubled=Object.keys(base).filter(s=>prices[s]&&base[s]>0&&prices[s]>=base[s]*2)
       .map(s=>(MEME_COINS.includes(s)?"🐶":"")+s.replace(/USDT$/,""));
     const btn=$("btnAbove8");
-    if(doubled.length){
-      btn.textContent="💎 💎  🔥 "+doubled.join(" ، ")+" ×2";
-      btn.style.background="#dc2626";
-    }else{
-      btn.textContent="💎 💎 ";
-      btn.style.background="#f97316";
-    }
+    if(doubled.length){btn.textContent="💎💎 🔥 "+doubled.join(" ، ")+" ×2";btn.style.background="#dc2626";}
+    else{btn.textContent="💎💎";btn.style.background="#f97316";}
   }catch(e){}
 }
 setInterval(()=>{if($("main").style.display==="block")checkDoubledAbove8();},60000);
-
 async function searchAbove8Once(){
-  showResult("💎 💎 ","جاري فحص تاريخ العملات... انتظر 💎");
-  setStatus("جاري فحص  💎💎");
+  showResult("💎💎 وصلت فوق 8$ مرة بس","جاري فحص تاريخ العملات... انتظر 💎");setStatus("جاري الفحص 💎💎");
   try{
     const tickers=await fetchJSON("/fapi/v1/ticker/24hr");
     const cheap=tickers.filter(t=>t.symbol.endsWith("USDT")&&+t.lastPrice>0&&+t.lastPrice<=5&&+t.quoteVolume>300000)
@@ -763,20 +731,17 @@ async function searchAbove8Once(){
     for(let i=0;i<cheap.length;i+=8){
       const batch=await Promise.all(cheap.slice(i,i+8).map(t=>checkWasExpensive(t,8)));
       batch.forEach(r=>{if(r&&r.timesAbove===1)found.push(r);});
-      showResult("💎 💎 ",
-        "جاري الفحص... "+Math.min(i+8,cheap.length)+" / "+cheap.length+" - وجدت "+found.length);
+      showResult("💎💎","جاري الفحص... "+Math.min(i+8,cheap.length)+" / "+cheap.length+" - وجدت "+found.length);
     }
     found.sort((a,b)=>b.drop-a.drop);
-    if(!found.length){showResult("💎 💎 ","ما لقيت عملات مطابقة");return;}
+    if(!found.length){showResult("💎💎","ما لقيت عملات مطابقة");return;}
     saveAbove8Base(found);
     $("resultList").innerHTML="";
     found.forEach(r=>$("resultList").appendChild(cheapBox(r,8)));
-    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة بس";
-    setStatus("تم فحص ✅");
-    checkDoubledAbove8();
-  }catch(e){showResult("💎 💎 ","خطأ - افتح من Chrome وشغل VPN");}
+    $("resultTitle").textContent="💎 عُثر على "+found.length+" عملة";
+    setStatus("تم الفحص ✅");checkDoubledAbove8();
+  }catch(e){showResult("💎💎","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 async function searchTop10(){
   showResult("🏆 توب 10 🔥","جاري البحث...");
   try{
@@ -786,22 +751,18 @@ async function searchTop10(){
     $("resultList").innerHTML="";
     top.forEach((t,i)=>{
       const ch=+t.priceChangePercent,d=D.createElement("div");d.className="tbox";
-      d.innerHTML="<b>"+(i+1)+" - "+(ch>=0?"🟢":"🔴")+" "+t.symbol.replace(/USDT$/,"")+
-        " 🔥</b> - <span style='color:"+(ch>=0?"#22c55e":"#ef4444")+"'>"+ch.toFixed(2)+
-        "%</span><br>السعر: <b>"+(+t.lastPrice).toPrecision(6)+"</b> | حجم: "+fmt(t.quoteVolume)+" USDT";
+      d.innerHTML="<b>"+(i+1)+" - "+(ch>=0?"🟢":"🔴")+" "+t.symbol.replace(/USDT$/,"")+" 🔥</b> - <span style='color:"+(ch>=0?"#22c55e":"#ef4444")+"'>"+ch.toFixed(2)+"%</span><br>السعر: <b>"+(+t.lastPrice).toPrecision(6)+"</b> | حجم: "+fmt(t.quoteVolume)+" USDT";
       d.onclick=()=>pickCoin(t.symbol);
       $("resultList").appendChild(d);
     });
     setStatus("تم بحث توب 10 ✅");
   }catch(e){showResult("🏆 توب 10","خطأ - افتح من Chrome وشغل VPN");}
 }
-
 function pickCoin(symbol,mode){
   if(mode&&mode!==MODE)setMode(mode);
   $("sym").value=symbol.replace(/USDT$/,"");
   loadAll();window.scrollTo({top:0,behavior:"smooth"});
 }
-
 $("sym").addEventListener("input",()=>{clearTimeout(autoTimer);autoTimer=setTimeout(loadAll,800);});
 $("pass").addEventListener("keyup",e=>{if(e.key==="Enter")login();});
 $("sym").addEventListener("keyup",e=>{if(e.key==="Enter")loadAll();});
@@ -810,7 +771,17 @@ $("autoCheck").addEventListener("change",async e=>{
   if(autoEnabled&&"Notification"in window&&Notification.permission==="default")
     await Notification.requestPermission();
 });
-if(Date.now()>EXPIRE){$("loginBox").style.display="none";$("expired").style.display="block";}
+/* آيدي التلجرام يتعبّى تلقائي لو فتح البوت من داخل التلجرام */
+try{
+  const u=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe?Telegram.WebApp.initDataUnsafe.user:null;
+  if(u)$("tgId").value=u.username?"@"+u.username:String(u.id);
+}catch(e){}
+/* دخول تلقائي لو اشتراكه لسه شغال على نفس الجهاز */
+(function(){
+  const s=savedSub();
+  if(s.expire&&Date.now()<s.expire)openMain(s);
+  else if(s.expire){$("loginBox").style.display="none";$("expired").style.display="block";}
+})();
 </script>
 </body>
 </html>
